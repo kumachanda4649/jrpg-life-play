@@ -4,6 +4,27 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<script>(() => {
+  let touched = false, reloading = false; const on = () => { touched = true; const v = document.getElementById('han'); if (v) v.remove(); };
+  for (const k of ['pointerdown', 'keydown']) addEventListener(k, on, { capture: true, once: true });
+  addEventListener('DOMContentLoaded', () => { if (touched) return; const v = document.createElement('div'); v.id = 'han'; v.textContent = 'v46'.replace('v', '版'); v.style.cssText = 'position:fixed;left:8px;bottom:6px;z-index:99999;font-size:12px;color:#fff;opacity:.6;pointer-events:none'; document.body.append(v); });
+  const S = navigator.serviceWorker; if (!S) return;
+  const had = !!S.controller;
+  S.addEventListener('controllerchange', () => { if (had && !touched && !reloading) { reloading = true; location.reload(); } });
+  const hajime = async () => {   // 2回めからは、開いた直後に新しい版を確かめる。初めてのときは、読みこみの邪魔をしないよう、終わってから
+    try {
+      // ブラウザーの「新しい版の確かめ」は後回しにされることがある。版の番号だけを先に読み、ちがっていたら、その版の sw.js を名指しで入れる
+      const ima = 'v46', now = had ? await fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : ima, () => ima) : ima;
+      const ver = /^v[0-9a-z.-]+$/.test(now.trim()) ? now.trim() : ima, reg = await S.register('sw.js?v=' + ver, { updateViaCache: 'none' }), go = w => { if (w && had && !touched) w.postMessage({ type: 'kaeru' }); };
+      const see = w => w && w.addEventListener('statechange', () => { if (w.state === 'installed') go(w); });
+      go(reg.waiting); see(reg.installing); reg.addEventListener('updatefound', () => see(reg.installing));
+      const w = (await S.ready).active, tell = () => w.postMessage({ type: 'seen', urls: performance.getEntriesByType('resource').map(r => r.name) }); if (!had) { tell(); setTimeout(tell, 20000); }
+    } catch (e) { }
+  };
+  had ? hajime() : addEventListener('load', hajime);
+})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>迷い灯の旅（1つにまとめた版の試し）</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
