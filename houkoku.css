@@ -37,8 +37,8 @@
 #ugbar button.go,#uglist button.go{background:#ee923e;border-color:#ffe39e;color:#32182a;font-weight:700}
 #ugbar button.ng{background:#7a1f2e;border-color:#ffb3a6}
 #ugbar button[aria-pressed=true]{outline:3px solid #fff;outline-offset:-5px}
-@media(orientation:landscape){#ugbar{right:auto;left:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:min(38vw,460px);border:2px solid #ffda89}#ugbar .ugrow{grid-template-columns:repeat(3,1fr)}#ugbar strong{font-size:17px}}
-@media(orientation:landscape) and (max-height:480px){#ugbar button{min-height:38px}#ugbar strong{font-size:15px}}
+@media(orientation:landscape){#ugbar{display:flex;align-items:center;gap:12px;padding-block:4px calc(4px + env(safe-area-inset-bottom,0px))}#ugbar .ughead{flex:1;min-width:0}#ugbar .ugnow{max-width:24vw}#ugbar .ugrow{margin:0;grid-template-columns:repeat(6,minmax(62px,96px))}#ugbar strong{font-size:17px;line-height:1.2}}
+@media(orientation:landscape) and (max-height:480px){#ugbar button{min-height:40px}#ugbar strong{font-size:14px}}
 #uglist{position:fixed;inset:0;z-index:50;overflow:auto;padding:16px;background:#0b0d1ef5;color:#fff4da;font-size:16px;line-height:1.6;touch-action:pan-y}
 #uglist .ugbox{max-width:720px;margin:0 auto}
 #uglist h2,#uglist p{margin:0 0 8px}
