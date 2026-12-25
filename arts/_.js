@@ -1,0 +1,1 @@
+const LAND_ARTS={};

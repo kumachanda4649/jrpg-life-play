@@ -1,0 +1,51 @@
+
+#hkbtn{position:fixed;z-index:40;width:max-content;min-width:62px;height:38px;padding:0 8px;border:2px solid #ffb3a6;border-radius:10px;background:#7a1f2edd;color:#fff;font:700 15px/1 inherit;font-family:inherit;touch-action:manipulation}
+#hkbtn[hidden],#hk[hidden]{display:none}
+#hk{position:fixed;inset:0;z-index:60;color:#fff4da;font-size:16px;line-height:1.6;touch-action:none;-webkit-user-select:none;user-select:none}
+#hk canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+#hk p{margin:0}
+#hk .hkbar{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(94vw,520px);padding:12px 14px;border:2px solid #ffda89;background:#1a2045f5}
+#hk .hkbar.up{bottom:auto;top:calc(14px + env(safe-area-inset-top,0px))}
+#hk .hkbar.away{opacity:.15;pointer-events:none}
+#hk .hkrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#hk button{min-height:44px;padding:6px 14px;border:2px solid #8887ac;border-radius:0;background:#343d6a;color:#fff4da;font:inherit}
+#hk button[hidden]{display:none}
+#hk button.go{background:#ee923e;border-color:#ffe39e;color:#32182a;font-weight:700}
+#hk button:disabled{opacity:.5}
+#hk button[aria-pressed=true]{background:#ffda89;border-color:#fff;color:#32182a;font-weight:700}
+#hk .hkbox{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(94vw,620px);max-height:94dvh;overflow:auto;touch-action:pan-y;padding:14px 16px;border:2px solid #ffda89;background:#1a2045;box-shadow:0 0 0 100vmax #060719c0}
+#hk .hkbox>img{display:block;max-width:100%;max-height:30dvh;margin:0 auto 10px;border:1px solid #8887ac}
+#hk textarea{width:100%;min-height:72px;margin-top:10px;padding:10px;border:2px solid #8887ac;background:#0b0d1e;color:#fff4da;font:inherit;font-size:16px;resize:none;-webkit-user-select:text;user-select:text}
+#hk .hktell{min-height:1.6em;margin-top:8px;color:#ffda89}
+#hk .hklist{max-height:62dvh;overflow:auto;margin-top:8px}
+#hk .hkone{display:grid;gap:2px;padding:8px 0;border-top:1px solid #575985}
+#hk .hkone strong{color:#ffda89}
+@media(orientation:landscape) and (max-height:480px){#hk .hkbox{width:min(96vw,780px)}#hk .hkbox>img{float:left;max-width:38%;max-height:60dvh;margin:0 14px 6px 0}#hk textarea{min-height:52px;clear:both}}
+
+
+#ugbar{position:fixed;z-index:45;left:0;right:0;bottom:0;padding:5px 8px calc(7px + env(safe-area-inset-bottom,0px));background:#14183af2;border-top:2px solid #ffda89;color:#fff4da;font-size:14px;touch-action:manipulation}
+#ugbar[hidden]{display:none}
+#ugbar .ughead{display:flex;align-items:center;gap:8px;min-height:26px}
+#ugbar strong{flex:1;font-size:18px;line-height:1.3}
+#ugbar .ugno{opacity:.8;font-size:13px;white-space:nowrap}
+#ugbar em,#uglist em{font-style:normal;color:#ffda89;font-weight:700}
+#ugbar em[hidden]{display:none}
+#ugbar .ugnow:empty{display:none}
+#ugbar .ugnow{display:block;color:#ffb3a6;font-size:13px}
+#ugbar .ugrow{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:4px}
+#ugbar button,#uglist button{min-height:44px;padding:2px;border:2px solid #8887ac;border-radius:0;background:#343d6a;color:#fff4da;font:inherit;line-height:1.2}
+#ugbar button.go,#uglist button.go{background:#ee923e;border-color:#ffe39e;color:#32182a;font-weight:700}
+#ugbar button.ng{background:#7a1f2e;border-color:#ffb3a6}
+#ugbar button[aria-pressed=true]{outline:3px solid #fff;outline-offset:-5px}
+@media(orientation:landscape){#ugbar{right:auto;left:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:min(38vw,460px);border:2px solid #ffda89}#ugbar .ugrow{grid-template-columns:repeat(3,1fr)}#ugbar strong{font-size:17px}}
+@media(orientation:landscape) and (max-height:480px){#ugbar button{min-height:38px}#ugbar strong{font-size:15px}}
+#uglist{position:fixed;inset:0;z-index:50;overflow:auto;padding:16px;background:#0b0d1ef5;color:#fff4da;font-size:16px;line-height:1.6;touch-action:pan-y}
+#uglist .ugbox{max-width:720px;margin:0 auto}
+#uglist h2,#uglist p{margin:0 0 8px}
+#uglist .ugrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+#uglist button{padding:6px 14px}
+#uglist button:disabled{opacity:.45}
+#uglist details{margin-top:8px;border:1px solid #575985;padding:4px 10px}
+#uglist summary{min-height:44px;line-height:44px;font-size:17px;cursor:pointer}
+#uglist .ugone{display:flex;justify-content:space-between;gap:10px;width:100%;margin-top:6px;text-align:left}
+body.ugoki :is(#szhint,#hane,#acts,#act,#act2,#lead,#pad,#yusen,#next,#gd-strip,#side #team),body.ugoki #fight :is(.fieldKeys,.fieldTop,.fieldPad),body.ugoki #stick{display:none!important}

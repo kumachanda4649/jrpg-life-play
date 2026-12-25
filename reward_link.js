@@ -1,0 +1,1 @@
+if(typeof ENV!=="undefined"&&ENV.reward&&ENV.reward.link&&typeof POINT!=="undefined")Promise.resolve().then(()=>ENV.reward.link(POINT,()=>!QUEST.jobs().length&&!(typeof ADV!=="undefined"&&ADV&&ADV.tasks().length),typeof GUIDEPOINT!=="undefined"?GUIDEPOINT.other:null,typeof JOBSLINK!=="undefined"?()=>JOBSLINK:null));
