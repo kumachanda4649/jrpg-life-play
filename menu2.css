@@ -95,3 +95,21 @@ body.sz #side:not(.reading,.fighting) #pad #szmore.m2news{padding-right:18px}
 
 @media(orientation:portrait){.m2grid #m2stat{grid-column:1/-1}}
 @media(orientation:landscape){.m2grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+
+#extra .m2 #koeRow{margin:6px 0 0}
+#extra .m2 #koeRow small{display:block;padding:0 4px}
+#extra .m2 #koeRow .koeShita{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+#extra .m2 #koeRow label:has(:disabled){opacity:.55;cursor:default}
+.koeMado{width:min(440px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 24px);overflow:auto;box-sizing:border-box;margin:auto;padding:14px 16px;color:#fff6dc;background:#101637;border:3px solid #fff4cc;box-shadow:0 0 0 2px #101027,inset 0 0 0 2px #65759d,4px 5px #090a1e;font:16px/1.6 DotGothic16,system-ui,sans-serif}
+.koeMado::backdrop{background:#040920b0}
+.koeMado h3{margin:0 0 8px;font-size:19px;font-weight:400;letter-spacing:1px;color:#ffe096;border-bottom:2px solid #7483a5;padding-bottom:6px}
+.koeMado p{margin:0 0 8px}
+.koeMado .wari{text-align:center;font-size:20px;color:#ffe59b;font-variant-numeric:tabular-nums}
+.koeMado .bou{height:16px;margin:12px 0 8px;background:#070b22;border:2px solid #8195bd}
+.koeMado .bou i{display:block;height:100%;width:0;background:#ffd176;box-shadow:inset 0 -4px #d99a3d}
+.koeMado .shita{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.koeMado button{flex:1 1 40%;min-height:46px;padding:6px 10px;font:inherit;line-height:1.35;color:#fff8e1;background:#283965;border:2px solid #8195bd;border-radius:0;clip-path:var(--cut);box-shadow:inset 0 2px #4d618f,inset 0 -3px #141d3e;text-shadow:0 2px #101529}
+.koeMado button:is(:focus-visible,:active){outline:none;border-color:#ffd176;background:#464069;color:#ffe59b}
+@media(max-height:420px){.koeMado{padding:9px 12px;width:min(560px,calc(100vw - 32px))}.koeMado p{margin-bottom:4px}.koeMado .shita{margin-top:6px}.koeMado .bou{margin:6px 0 4px}}
+
