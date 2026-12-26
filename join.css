@@ -101,3 +101,9 @@ body:has(#side.fighting) #ui :is(#leave,#stair){display:none}
 html body #title #mark{order:9;font-size:12px;background:none;border:none;color:#d8d2e6;padding:0 8px;opacity:.85}
 
 @media(orientation:landscape) and (max-height:559px){body:has(#side.fighting .fieldPanel) #gd-strip:not(.over){left:118px!important;right:8px!important}}
+
+.hitokoto{position:absolute;z-index:4;pointer-events:none;left:10px;top:39%;display:flex;gap:8px;align-items:center;width:max-content;max-width:min(78%,360px);padding:6px 12px 6px 8px;background:#fffdf4f5;color:#20233f;border:2px solid #20233f;border-radius:12px;font-size:15px;line-height:1.35;text-shadow:none;word-break:auto-phrase}
+.hitokoto canvas{width:45px;height:42px;image-rendering:pixelated;flex:none}
+.hitokoto b{display:block;font-size:12px;color:#8a4a2c}
+@media(orientation:landscape) and (max-height:500px){.hitokoto{top:46%;max-width:min(42%,340px);font-size:14px}}
+.hitokoto[hidden]{display:none}

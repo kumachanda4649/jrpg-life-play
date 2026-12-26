@@ -1,0 +1,14 @@
+
+.tm-palette{display:none!important}
+html.pare body.sz:not(.sztitle,.sztalk,.szread,.szturn,.szopen) .tm-palette{display:grid!important;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:4;pointer-events:none}
+html.pare body.sz:not(.sztitle,.sztalk,.szread,.szturn,.szopen) .tm-palette{pointer-events:auto}
+
+html.pare body.sz.szfield .tm-palette{z-index:6!important}
+@media(orientation:portrait){html.pare body.sz:not(.sztitle,.sztalk,.szread,.szturn){--b:calc(clamp(44px,min(5.6vmax,12vmin),56px) + 28px + env(safe-area-inset-bottom,0px))}}
+
+@media(orientation:landscape) and (max-height:480px){html.pare body.sz:not(.sztalk) #sono{right:var(--r);bottom:calc(var(--b) + var(--s) + 12px)}}
+html:not(.sousa) #tsukuru{display:none}
+#pad #tsukuru:before{display:none}#pad #tsukuru{display:flex;align-items:center;justify-content:center;gap:6px}#pad #tsukuru canvas{flex:none;width:14px;height:20px;image-rendering:pixelated}
+@media(orientation:landscape) and (max-height:480px){html.pare body.sz:not(.sztalk) #sono{flex-flow:row-reverse wrap-reverse;justify-content:flex-start;align-items:flex-end;max-width:min(46vw,300px)}}
+html.pare body.sz:has(.fieldList:not([hidden])) .tm-palette{display:none!important}
+@media(orientation:portrait) and (max-height:700px){html.pare body.sz:not(.sztalk) #sono{flex-flow:row-reverse wrap-reverse;justify-content:flex-start;align-items:flex-end;max-width:min(76vw,300px)}}

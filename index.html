@@ -9,14 +9,14 @@
 <script>(() => {
   let touched = false, reloading = false; const on = () => { touched = true; const v = document.getElementById('han'); if (v) v.remove(); };
   for (const k of ['pointerdown', 'keydown']) addEventListener(k, on, { capture: true, once: true });
-  addEventListener('DOMContentLoaded', () => { if (touched) return; const v = document.createElement('div'); v.id = 'han'; v.textContent = 'v48'.replace('v', '版'); v.style.cssText = 'position:fixed;left:8px;bottom:6px;z-index:99999;font-size:12px;color:#fff;opacity:.6;pointer-events:none'; document.body.append(v); });
+  addEventListener('DOMContentLoaded', () => { if (touched) return; const v = document.createElement('div'); v.id = 'han'; v.textContent = 'v50'.replace('v', '版'); v.style.cssText = 'position:fixed;left:8px;bottom:6px;z-index:99999;font-size:12px;color:#fff;opacity:.6;pointer-events:none'; document.body.append(v); });
   const S = navigator.serviceWorker; if (!S) return;
   const had = !!S.controller;
   S.addEventListener('controllerchange', () => { if (had && !touched && !reloading) { reloading = true; location.reload(); } });
   const hajime = async () => {   // 2回めからは、開いた直後に新しい版を確かめる。初めてのときは、読みこみの邪魔をしないよう、終わってから
     try {
       // ブラウザーの「新しい版の確かめ」は後回しにされることがある。版の番号だけを先に読み、ちがっていたら、その版の sw.js を名指しで入れる
-      const ima = 'v48', now = had ? await fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : ima, () => ima) : ima;
+      const ima = 'v50', now = had ? await fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : ima, () => ima) : ima;
       const ver = /^v[0-9a-z.-]+$/.test(now.trim()) ? now.trim() : ima, reg = await S.register('sw.js?v=' + ver, { updateViaCache: 'none' }), go = w => { if (w && had && !touched) w.postMessage({ type: 'kaeru' }); };
       const see = w => w && w.addEventListener('statechange', () => { if (w.state === 'installed') go(w); });
       go(reg.waiting); see(reg.installing); reg.addEventListener('updatefound', () => see(reg.installing));
@@ -26,7 +26,7 @@
   had ? hajime() : addEventListener('load', hajime);
 })();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>迷い灯の旅（1つにまとめた版の試し）</title>
+<title>JRPG LIFE（統合テスト版）</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#14121f;--panel:#1f1b30;--ink:#efe6d2;--dim:#b3a9c4;--accent:#f0a24a;--line:#3a3352}
@@ -538,12 +538,13 @@ body.yu #lead{top:calc(var(--yuh,48px) + 12px)}body.yu #ui #dash{top:calc(var(--
 <link rel="stylesheet" href="join.css">
 <link rel="stylesheet" href="sousa.css">
 <script>try{if(localStorage.getItem("tavern-sousa")!=="old")document.documentElement.classList.add("sousa")}catch(e){document.documentElement.classList.add("sousa")}</script>
+<link rel="stylesheet" href="pare.css">
 </head>
 <body>
 <main id="stage">
   <canvas id="cv" aria-label="町の景色。指を置いて、上で前へ歩き、左右で向きを変える"></canvas>
   <div id="ui"><button id="yusen" hidden><span id="yuhead">優先</span><span id="yutitle"></span><span id="yuto"></span><span class="yuline"><span id="yudo"></span><span id="yuwhy"></span></span></button><button id="next"><span id="nexthead">次に</span><span id="nexttext"></span></button><div id="lead"><button id="pilot" aria-pressed="false">オート</button><button id="tanomu">頼む</button><span id="why" hidden></span></div><button id="dash" aria-pressed="false">走る</button><button id="leave" hidden>外へ出る</button><button id="stair" hidden></button><button id="act" hidden></button><button id="act2" hidden></button><div id="say" role="status" hidden><canvas id="face" aria-hidden="true" hidden></canvas><div class="lines"><div id="who"></div><span id="text"></span><span id="more">▼</span></div></div></div>
-  <div id="title" hidden><canvas id="lamp" width="19" height="29" aria-hidden="true"></canvas><canvas id="logo" width="101" height="21" role="img" aria-label="迷い灯の旅">迷い灯の旅</canvas><span>小さな町と、灯りをめぐる物語</span><span id="mark">試しの版です。続きの記録は、いまの町とは別に残ります。</span><div class="row"><button id="begin">音を出して、はじめる</button><button id="begin2">音なしで、はじめる</button></div><div class="row second"><span id="which"></span><button id="choose">キャラと世界を選ぶ</button></div></div>
+  <div id="title" hidden><canvas id="lamp" width="19" height="29" aria-hidden="true"></canvas><canvas id="logo" width="101" height="21" role="img" aria-label="JRPG LIFE">JRPG LIFE</canvas><span>小さな町と、灯りをめぐる物語</span><span id="mark">テスト版です。セーブデータは、いまの町とは別に保存されます。</span><div class="row"><button id="begin">音を出して、はじめる</button><button id="begin2">音なしで、はじめる</button></div><div class="row second"><span id="which"></span><button id="choose">キャラと世界を選ぶ</button></div></div>
   <div id="stick" hidden><div id="knob"></div></div>
   <div id="msg" role="status">町を用意しています…</div>
 </main>
@@ -553,78 +554,97 @@ body.yu #lead{top:calc(var(--yuh,48px) + 12px)}body.yu #ui #dash{top:calc(var(--
 <aside id="side">
   <div id="atlas"><div id="where"><h1 id="place">歩ける小さな町</h1><div id="clock">－</div></div>
   <div id="mapbox"><canvas id="map" aria-label="町の地図。白い矢印がいまの場所"></canvas></div>
-  <dl id="info"><dt id="aimhead">頼まれごと</dt><dd id="brief"></dd><dd id="job">－</dd><dt>持っているお金</dt><dd id="got">－</dd></dl></div><div id="team"></div>
+  <dl id="info"><dt id="aimhead">クエスト</dt><dd id="brief"></dd><dd id="job">－</dd><dt>所持金</dt><dd id="got">－</dd></dl></div><div id="team"></div>
   <div id="acts"></div>
   <div id="pad"><button data-hold="l" aria-label="左を向く">左</button><button class="go" data-hold="f">前へ</button><button data-hold="r" aria-label="右を向く">右</button><button id="note">手帳</button><button class="bk" data-hold="b">後ろへ</button><button id="adv">冒険</button></div>
   <div id="extra">
   <div class="row"><button id="trip">旅に出る</button><button id="snap">写真をとる</button><button id="snd">音を出す</button></div>
-<div class="row"><button id="sos">困ったことを残す</button></div>
+<div class="row"><button id="kirokuGo">記録する（旅の記録）</button><button id="zengamen" hidden>全画面にする</button></div>
+<div class="row"><button id="sos">不具合を報告する</button></div>
   <details id="tools"><summary>設定（視点など）</summary>
-  <div class="row" style="align-items:center"><span>視点</span><button id="backView">後ろ姿</button><button id="eyeView">自分の目</button></div>
+    <label class="row"><input id="novaVoice" type="checkbox" checked>エクスプロージョンの声</label>
+  <div class="row" style="align-items:center"><span>視点</span><button id="backView">三人称視点</button><button id="eyeView">一人称視点</button></div>
   <div class="row" id="koeRow" style="align-items:center" hidden><span>詠唱</span><button id="koeBtn">声で唱える</button><small id="koeSay" style="flex-basis:100%"></small></div>
-  <div class="row yurow"><span>優先のクエストへの道の光</span><button id="yuOn">見せる</button><button id="yuOff">見せない</button></div>
+  <div class="row yurow"><span>優先クエストへのガイド光</span><button id="yuOn">表示</button><button id="yuOff">非表示</button></div>
   <div class="row"><button id="auto" class="dev">町をひと回り</button><button id="home">入口に戻る</button><button id="fresh">キャラと世界を選ぶ</button></div>
-  <div class="row dev" id="away" inert><button data-go="100,90,0" data-say="お城の前に着いた。">お城へ</button><button data-go="68,85,0" data-say="古い塔の前に着いた。">古い塔へ</button><button data-go="135,86,0" data-say="水晶の洞窟の前に着いた。">洞窟へ</button><button id="gala">灯りの夜を見る</button></div>
+  <div class="row dev" id="away" inert><button data-go="100,90,0" data-say="お城の前に着いた。">お城へ</button><button data-go="68,85,0" data-say="古い塔の前に着いた。">古い塔へ</button><button data-go="135,86,0" data-say="水晶の洞窟の前に着いた。">洞窟へ</button><button id="gala">いずみ祭りを見る</button></div>
   <div class="row" id="there"></div>
   <button id="battleMode" hidden></button>
   <div class="row dev"><button data-t="6">朝</button><button data-t="12">昼</button><button data-t="17.6">夕方</button><button data-t="20.5">夜</button><button id="flow">時間を進める</button></div>
   <div class="row dev"><button data-w="auto">天気まかせ</button><button data-w="sun">晴れ</button><button data-w="rain">雨</button><button data-w="fog">霧</button></div>
   </details>
-  <details id="help"><summary>遊び方</summary><p>絵の上に指を置き、上へずらすと歩き、左右へずらすと向きが変わります。輪の外まで大きくずらすと、走ります。絵の中の人や扉、宝箱、地面を軽くさわると、そこまで歩いて、話したり開けたりします。地図をさわっても、そこまで歩きます。「走る」を押しておくと、ずっと走ります。「後ろへ」を続けて2回押すと、ふり向きます。「オート」を押すと、主人公が自分で考えて冒険を進めます。パソコンでは矢印キーで動き、Shiftキーを押しながらだと走り、スペースキーで話します。扉は、近づくと開きます。お店の人のそばでは買い物が、町の人には贈り物ができます。頭の上に「!」が出ている人は、頼みごとがあるか、あなたを待っています。その人たちは、地図にも四角い印で出ます。夜や雨の日には、住人の過ごし方も変わります。続きは、この端末が覚えています。キャラと世界は、いくつでも作れます。「そのほか」か、はじめの画面の「キャラと世界を選ぶ」から選べます。ファイルに書き出して、とっておくこともできます。</p></details>
-  <details class="dev"><summary>この機械での速さ</summary><dl><dt>なめらかさ</dt><dd id="fps">「町をひと回り」で店に着くと出ます</dd><dt>1コマを描く時間</dt><dd id="cost">－</dd><dt>町の用意</dt><dd id="prep">－</dd><dt>映している大きさ</dt><dd id="scale">－</dd></dl></details>
+  <details id="help"><summary>遊び方</summary><p>画面の上に指を置き、上へずらすと歩き、左右へずらすと向きが変わります。輪の外まで大きくずらすと、走ります。画面の中の人や扉、宝箱、地面を軽くさわると、そこまで歩いて、話したり開けたりします。地図をさわっても、そこまで歩きます。「走る」を押しておくと、ずっと走ります。「後ろへ」を続けて2回押すと、ふり向きます。「オート」を押すと、主人公が自分で考えて冒険を進めます。パソコンでは矢印キーで動き、Shiftキーを押しながらだと走り、スペースキーで話します。扉は、近づくと開きます。お店の人のそばでは買い物が、町の人には贈り物ができます。頭の上に「!」が出ている人は、クエストがあるか、あなたを待っています。その人たちは、地図にも四角い印で出ます。夜や雨の日には、住人の過ごし方も変わります。セーブデータは、この端末に保存されます。キャラと世界は、いくつでも作れます。「そのほか」か、はじめの画面の「キャラと世界を選ぶ」から選べます。ファイルに書き出して、とっておくこともできます。</p></details>
+  <details class="dev"><summary>この端末での速度</summary><dl><dt>なめらかさ</dt><dd id="fps">「町をひと回り」で店に着くと出ます</dd><dt>1フレームの描画時間</dt><dd id="cost">－</dd><dt>町の用意</dt><dd id="prep">－</dd><dt>表示サイズ</dt><dd id="scale">－</dd></dl></details>
   </div>
   <section id="fight" hidden></section>
   <section id="menu" class="page" hidden><button id="done">一覧を閉じる</button><div id="list"></div></section>
   <section id="book" class="page" hidden><button id="shut">手帳を閉じる</button><div id="pages"></div></section>
 </aside>
 <script>if(/[?&]dev\b/.test(location.search))document.documentElement.classList.add("dev");(()=>{const glyphs=["1,1 3,3|0,6 3,6 3,12 0,15|3,12 5,14 15,14|10,0 10,12|6,1 8,3|14,1 12,3|5,5 15,5|10,5 5,10|10,5 15,10","1,3 1,8 2,11 4,13 5,13 7,10|10,3 12,4 14,8 14,10","4,0 4,8 3,11 0,15|1,4 1,8|7,3 5,6|4,9 7,13|7,1 15,1|12,1 12,14 11,15 9,15","8,3 6,3 3,4 1,7 1,10 3,12 4,12 6,10 8,5 8,3 11,3 14,6 14,10 12,13 9,14","3,0 3,3|0,3 6,3|2,3 2,9 1,13 0,15|2,6 5,6 5,14 4,15 3,15|9,0 7,5|9,2 15,2|14,4 7,8|8,8 8,15 10,14|10,7 12,12 15,15|15,7 12,10"];const g=document.getElementById("logo").getContext("2d"),dots=[];glyphs.forEach((letter,i)=>{for(const stroke of letter.split("|")){const pts=stroke.split(" ").map(p=>p.split(",").map(Number));let[x,y]=pts.shift();for(const[u,v]of pts){const n=Math.max(Math.abs(x-u),Math.abs(y-v));for(let j=0;j<=n;j++)dots.push([2+i*20+Math.round(x+(u-x)*j/n),2+Math.round(y+(v-y)*j/n)]);x=u;y=v}}});for(const[dx,dy,w,h,c]of[[-1,0,4,3,"#171329"],[-1,-1,4,3,"#382039"],[0,1,2,1,"#ae5424"],[0,0,2,1,""]]){for(const[x,y]of dots){g.fillStyle=c||(y<7?"#fffde2":y<13?"#ffe29a":"#ffb447");g.fillRect(x+dx,y+dy,w,h)}}const l=document.getElementById("lamp").getContext("2d");const palette=["","#24172c","#934323","#e59138","#ffdb72","#fffcd8","#ff7323"];["000000011111","0000001233321","00000123000321","00000130000031","00000130000031","0000001333331","000000012321","00000112333211","000012344444321","0001233334333321","0112444444444444211","1233333333333333321","0112111111111111211","00124666666666421","00123633363333621","00123633646666621","00123636644666621","00123636454666621","00123664555446621","00123645555546621","00123455555554621","00123445555544621","00123344444443321","011211111111111211","1234444444444444321","0112333333333333211","0001111233321111000","000000012321","00000000111"].forEach((row,y)=>[...row].forEach((c,x)=>{if(+c){l.fillStyle=palette[c];l.fillRect(x,y,1,1)}}))})();</script>
-<script src="sousa.js?v=v48"></script>
-<script src="data.js?v=v48"></script>
-<script src="town_data.js?v=v48"></script>
-<script src="kokoro_data.js?v=v48"></script>
-<script src="kokoro_lines.js?v=v48"></script>
-<script src="kokoro_born_data.js?v=v48"></script>
-<script src="kokoro_born.js?v=v48"></script>
-<script src="kokoro.js?v=v48"></script>
-<script src="kokoro_kuse.js?v=v48"></script>
-<script src="kokoro_net.js?v=v48"></script>
-<script src="kokoro_read.js?v=v48"></script>
-<script src="kokoro_nanori.js?v=v48"></script>
-<script src="kokoro_talk.js?v=v48"></script>
-<script src="kokoro_hero.js?v=v48"></script>
-<script src="kokoro_town.js?v=v48"></script>
-<script src="kokoro_ai.js?v=v48"></script>
-<script src="engine.js?v=v48"></script>
-<script src="arts/_.js?v=v48"></script>
-<script src="sound.js?v=v48"></script>
-<script src="icons.js?v=v48"></script>
-<script src="sono.js?v=v48"></script>
-<script src="games.js?v=v48"></script>
-<script src="faces.js?v=v48"></script>
-<script src="cast.js?v=v48"></script>
-<script src="moods.js?v=v48"></script>
-<script src="mirie_moods.js?v=v48"></script>
-<script src="cast_moods.js?v=v48"></script>
-<script src="world.js?v=v48"></script>
-<script src="sekai.js?v=v48"></script>
-<script src="game.js?v=v48"></script>
-<script src="log.js?v=v48"></script>
+<script src="sousa.js?v=v50"></script>
+<script src="data.js?v=v50"></script>
+<script src="town_data.js?v=v50"></script>
+<script src="kokoro_data.js?v=v50"></script>
+<script src="kokoro_lines.js?v=v50"></script>
+<script src="kokoro_born_data.js?v=v50"></script>
+<script src="kokoro_born.js?v=v50"></script>
+<script src="kokoro.js?v=v50"></script>
+<script src="kokoro_kuse.js?v=v50"></script>
+<script src="kokoro_net.js?v=v50"></script>
+<script src="kokoro_read.js?v=v50"></script>
+<script src="kokoro_nanori.js?v=v50"></script>
+<script src="kokoro_talk.js?v=v50"></script>
+<script src="kokoro_hero.js?v=v50"></script>
+<script src="kokoro_town.js?v=v50"></script>
+<script src="kokoro_ai.js?v=v50"></script>
+<script src="engine.js?v=v50"></script>
+<script src="arts/_.js?v=v50"></script>
+<script src="sound.js?v=v50"></script>
+<script src="icons.js?v=v50"></script>
+<script src="dougu_all.js?v=v50"></script>
+<script src="pare_hyou.js?v=v50"></script>
+<script src="palette.js?v=v50"></script>
+<script src="tairiku_hashi.js?v=v50"></script>
+<script src="sono.js?v=v50"></script>
+<script src="games.js?v=v50"></script>
+<script src="faces.js?v=v50"></script>
+<script src="cast.js?v=v50"></script>
+<script src="hyojo_yomikae.js?v=v50"></script>
+<script src="moods.js?v=v50"></script>
+<script src="mirie_moods.js?v=v50"></script>
+<script src="cast_moods.js?v=v50"></script>
+<script src="kokoro_moods.js?v=v50"></script>
+<script src="world.js?v=v50"></script>
+<script src="sekai.js?v=v50"></script>
+<script src="demo_hyou.js?v=v50"></script>
+<script src="demo_waza.js?v=v50"></script>
+<script src="fude.js?v=v50" data-nova></script>
+
+<script src="game.js?v=v50"></script>
+<script src="log.js?v=v50"></script>
 <link rel="stylesheet" href="houkoku.css">
-<script src="houkoku.js?v=v48"></script>
-<script src="save.js?v=v48"></script>
-<script src="pick.js?v=v48"></script>
-<script src="guide_data.js?v=v48"></script>
-<script src="guide.js?v=v48"></script>
-<script src="guide_ui.js?v=v48"></script>
-<script src="craft_ui.js?v=v48"></script>
-<script src="craft_link.js?v=v48"></script>
-<script src="reward_table.js?v=v48"></script>
-<script src="reward_core.js?v=v48"></script>
-<script src="reward_ui.js?v=v48"></script>
-<script src="jobs_art.js?v=v48"></script>
-<script src="roads_data.js?v=v48"></script>
-<script src="roads.js?v=v48"></script>
-<script src="main.js?v=v48"></script>
+<script src="houkoku.js?v=v50"></script>
+<script src="save.js?v=v50"></script>
+<script src="pare_kiroku.js?v=v50"></script>
+<script src="pick.js?v=v50"></script>
+<script src="guide_data.js?v=v50"></script>
+<script src="guide.js?v=v50"></script>
+<script src="guide_ui.js?v=v50"></script>
+<script src="craft_ui.js?v=v50"></script>
+<script src="craft_link.js?v=v50"></script>
+<script src="reward_table.js?v=v50"></script>
+<script src="reward_core.js?v=v50"></script>
+<script src="reward_ui.js?v=v50"></script>
+<script src="jobs_art.js?v=v50"></script>
+<script src="roads_data.js?v=v50"></script>
+<script src="roads.js?v=v50"></script>
+<link rel="stylesheet" href="title2.css">
+<script src="title2.js?v=v50"></script>
+<link rel="stylesheet" href="kiroku.css">
+<script src="kiroku.js?v=v50"></script>
+<script src="main.js?v=v50"></script>
+<link rel="stylesheet" href="menu2.css">
+<script src="menu2.js?v=v50"></script>
 </body>
 </html>
 

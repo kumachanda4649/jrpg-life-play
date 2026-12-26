@@ -157,3 +157,32 @@ html body.sz.szfield:has(#gd-strip:not([hidden]):not(.over)) .fieldHud .notice{d
 html body.sz .fightfx.field .next{top:calc(var(--hud,94px) + 6px + clamp(44px,5.4vh,60px))!important;left:50%;z-index:6;min-width:min(48vw,400px);text-align:center;background:#3a1420f5}
 html body.sz #side.reading{height:100dvh;max-height:100dvh}
 }
+
+#stage .fieldFloat.fieldGet{position:absolute;margin:0;left:50%;right:auto;top:calc(var(--hud,94px) + 74px);bottom:auto;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);padding:5px 12px;border:1px solid #e6b464;border-radius:4px;background:#14183ae6;color:#ffe7ae;font-size:14px;line-height:1.35;text-align:center;text-shadow:none;opacity:1;animation:none;z-index:6}
+
+
+body.sz #place{word-break:keep-all;overflow-wrap:anywhere}
+body.sz #side:not(.reading,.fighting) #team .kane{margin:0;padding:1px 0 0 35px;font-size:12px;line-height:1.3;color:#ffe08a}
+@media(orientation:landscape) and (max-height:480px){body.sz #side:not(.reading,.fighting) #team .kane{position:absolute;right:9px;top:7px;padding:0;font-size:11.5px;white-space:nowrap}}
+
+html body.sz .fieldHud .stats .mate:not(:first-child) .bar:last-child{display:block}
+
+@media(orientation:portrait) and (max-width:699px){body.sz .fieldPanel:has(.oya) .fieldTop{top:6px}html body.sz .fieldHud{top:58px}html body.sz .fieldHud .notice{top:calc(var(--hud,94px) - 46px)}}
+#stage .hitokoto canvas{width:51px;height:48px}
+
+#title .t2shita{left:50%!important;right:auto!important;transform:translateX(-50%);width:max-content;max-width:92%;padding:3px 12px;border-radius:4px;background:#101433c9}
+
+html body.sz.szfield:has(.fightfx.field .next:not([hidden])) #stage>#gd-strip:not(.over){visibility:hidden!important}
+
+@media(orientation:landscape) and (max-height:500px){html body.sz .fieldPanel:has(.oya) .fieldTop{top:62px}}
+
+html body.sz.szfield:has(.fightfx.field .next:not([hidden])) .fieldHud .notice{visibility:hidden}
+
+.oyaUta.fude{background:none!important}.oyaUta.fude>*{display:none!important}
+#fude{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}#fude[hidden]{display:none}
+html body.fudeon .fieldHud .notice,body.fudeon .fightfx.field .links{visibility:hidden!important}
+html body.fudeon #gd-strip{visibility:hidden!important}
+
+html body.asobi :is(#lead,#pad,#yusen,#next,#hane,#gd-strip,#side #team,.tm-palette){display:none!important}
+html.pare body.asobi .tm-palette.tm-palette{display:none!important}
+@media(orientation:landscape) and (max-height:480px){html body.sz.asobi:not(.sztalk) #ui #say{top:158px!important;left:8px!important;width:232px!important}}

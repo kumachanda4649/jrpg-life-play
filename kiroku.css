@@ -1,0 +1,19 @@
+
+#kiroku{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:8px;background:#05071acc;color:#fff;font:16px/1.4 DotGothic16,system-ui,sans-serif}
+#kiroku[hidden]{display:none}
+body:has(#kiroku:not([hidden])) #ask{z-index:70}
+#kiroku .waku{display:flex;flex-direction:column;gap:8px;width:min(100%,560px);max-height:100%;padding:12px;border:3px solid #fff;border-radius:6px;background:#101433;box-shadow:0 0 0 2px #0a0c22,inset 0 0 0 2px #3a4384}
+#kiroku h2{margin:0;font-size:20px;font-weight:400;letter-spacing:.1em;color:#ffe7ae;text-align:center}
+#kiroku .kinds{display:flex;gap:6px}#kiroku .kinds button{flex:1}
+#kiroku .list{overflow:auto;display:grid;grid-auto-rows:max-content;gap:6px;min-height:0;overscroll-behavior:contain}
+#kiroku button{min-height:44px;padding:6px 10px;border:2px solid #5a63a0;border-radius:4px;background:#1b2150;color:#fff;font:inherit;text-align:left}
+#kiroku button[aria-pressed=true]{border-color:#ffd75e;color:#ffe7ae}
+#kiroku .one{display:grid;grid-template-columns:20px 44px 1fr;gap:4px 8px;align-items:center;justify-content:start;height:auto;min-height:66px}
+#kiroku .one::before{content:"";width:0;height:0;border:7px solid transparent;border-left-color:transparent;border-right:0}
+#kiroku .one:is(:hover,:focus-visible)::before{border-left-color:#ffd75e}
+#kiroku .one canvas{width:44px;height:46px;image-rendering:pixelated}
+#kiroku .one b{font-weight:400;font-size:17px;color:#fff3b8}#kiroku .one small{display:block;font-size:13px;color:#cfd6ff}
+#kiroku .one.aki small{color:#8b93c4}
+#kiroku .shita{display:flex;flex-wrap:wrap;gap:6px}#kiroku .shita button{flex:1 1 30%;text-align:center}
+#kiroku p{margin:0;font-size:14px;color:#ffe7ae;text-align:center}
+@media(max-height:480px){#kiroku .waku{gap:5px;padding:8px}#kiroku .one{min-height:52px;padding:3px 8px;line-height:1.25}#kiroku .one small{font-size:12px}#kiroku h2{font-size:16px}#kiroku .list{grid-template-columns:1fr 1fr}#kiroku .waku{width:min(100%,820px)}}
