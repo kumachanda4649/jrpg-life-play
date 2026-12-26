@@ -49,3 +49,4 @@
 #uglist summary{min-height:44px;line-height:44px;font-size:17px;cursor:pointer}
 #uglist .ugone{display:flex;justify-content:space-between;gap:10px;width:100%;margin-top:6px;text-align:left}
 body.ugoki :is(#szhint,#hane,#acts,#act,#act2,#lead,#pad,#yusen,#next,#gd-strip,#side #team),body.ugoki #fight :is(.fieldKeys,.fieldTop,.fieldPad),body.ugoki #stick{display:none!important}
+#hk .hkrow a{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border:2px solid #8887ac;background:#343d6a;color:#fff4da;text-decoration:none}
