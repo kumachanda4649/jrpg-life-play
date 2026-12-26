@@ -1,0 +1,74 @@
+.yt-box,.yt-land,.yt-small {
+  position:fixed; z-index:42; pointer-events:none; user-select:none;
+  box-sizing:border-box; color:#fffefa; font:inherit; font-weight:400;
+  text-align:center; line-height:1.4; text-shadow:1px 2px #070821;
+  animation:yt-arrive .23s steps(6) backwards, yt-out .18s steps(5) calc(var(--life,1200ms) - .18s) forwards;
+}
+.yt-box,.yt-small,.fieldFloat.yt-gain {
+  background:#101746; border:2px solid #fff; border-radius:6px;
+  box-shadow:0 0 0 2px #060924,0 4px 0 2px #060924,inset 0 0 0 2px #4158a8;
+}
+.yt-box {padding:8px 10px 10px}
+.yt-title,.yt-rule {display:flex;gap:9px;align-items:center;justify-content:center;color:#ffdc80;font-size:17px;letter-spacing:.08em;white-space:nowrap}
+.yt-title:before,.yt-title:after,.yt-rule:before,.yt-rule:after {content:"";flex:1;height:2px;border-block:1px solid #889fe5}
+.yt-row {display:flex;justify-content:center;align-items:center;min-height:68px;gap:10px;position:relative;margin:2px 0 4px;background:repeating-linear-gradient(#1e3172 0 3px,#20367d 3px 6px);overflow:hidden}
+.yt-med,.yt-seal {position:relative;display:grid;place-items:center;flex:none;width:88px;height:72px}
+.yt-box canvas {image-rendering:pixelated;width:auto;height:64px;max-width:none;position:relative}
+.yt-box canvas.yt-leaves {position:absolute;height:72px;inset:0}
+.yt-words {min-width:0;max-width:100%}
+.yt-name {color:#d1e8ff;font-size:16px}
+.yt-main,.yt-note,.yt-place {white-space:nowrap}
+.yt-main {font-size:22px}
+.yt-num {display:inline-block;color:#ffdf79;font-size:29px;line-height:1;padding-left:5px;}
+.yt-note {font-size:15px;line-height:22px}
+.yt-seal {width:136px;height:86px}
+.yt-seal canvas.yt-leaves {top:8px}
+.yt-ribbon {position:relative;width:58px;height:74px;color:#fff3ad;font-size:42px;line-height:62px;
+ background:linear-gradient(90deg,#c87836 4%,#ffe796 4% 9%,#882044 9% 15%,#bd3456 15% 85%,#882044 85% 91%,#ffe796 91% 96%,#c87836 96%);
+ clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);}
+.yt-small {display:flex;align-items:center;justify-content:center;gap:6px;padding:5px;color:#ffde89}
+.yt-small canvas {width:24px;height:24px;image-rendering:pixelated}
+.yt-small .yt-note {min-width:0}
+.yt-land {padding:9px 4px}
+.yt-place {font-size:36px;letter-spacing:.15em;padding-left:.15em;line-height:1.65;
+ text-shadow:-2px -2px #0a1230,2px -2px #0a1230,-2px 2px #0a1230,2px 2px #0a1230,0 4px #0a1230}
+.yt-rule {gap:6px;margin:0 6%;animation:yt-weave .5s steps(12) both}
+.yt-rule:before,.yt-rule:after {height:2px;background:#ffe28d;border:1px solid #171332}
+.yt-spark {position:absolute;bottom:0;width:4px;height:6px;background:#ffda69;animation:yt-rise 1s steps(14) both}
+.yt-spark:nth-child(3n){background:#7af4fc;width:4px;height:4px}
+.yt-spark:nth-child(3n+1){background:#fffadc;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);width:6px;height:10px}
+@keyframes yt-arrive {from{opacity:0;transform:translateY(8px)}}
+@keyframes yt-out {to{opacity:0}}
+@keyframes yt-up {from{transform:translateY(8px)}}
+@keyframes yt-weave {from{transform:scaleX(.1)}}
+@keyframes yt-rise {from{transform:translateY(10px)}to{transform:translate(var(--drift),-92px)}}
+.yt-still,.yt-still * {animation:none!important}
+@media(prefers-reduced-motion:reduce){.yt-box,.yt-box *,.yt-land,.yt-land *,.yt-small{animation:none!important}}
+
+.yt-new {animation:yt-up .24s steps(6) both}
+.yt-diamond {width:10px;height:10px;transform:rotate(45deg);background:#ffe28d;box-shadow:0 0 0 2px #111535,inset 0 0 0 2px #cc8538}
+.yt-words {position:relative;z-index:1}
+.yt-row {gap:6px}
+.yt-box[data-event=rank] .yt-main {color:#ffe28d}
+.yt-name {white-space:nowrap}
+.yt-note {color:#f9faff}
+.yt-med canvas.icon[width="16"] {height:48px;width:48px}
+
+@media(orientation:landscape) and (max-height:480px) {
+  .yt-box {padding:5px 9px 6px}
+  .yt-row {margin:1px 0 2px}
+  .yt-seal {height:76px}
+  .yt-seal canvas.yt-leaves {top:2px}
+  .yt-title {font-size:16px}
+}
+.yt-still .yt-spark {display:none}
+.yt-box[data-event=treasure] .yt-med .icon {animation-duration:.16s}
+.yt-box[data-event=treasure] .yt-main {padding-right:6px}
+.yt-box[data-event=boss] .yt-ribbon {font-size:33px}
+.yt-small .yt-note {color:#ffe296}
+
+body:has(.fieldHud):not(:has(#gd-strip:not([hidden]):not(.over))):not(:has(.fightfx.field .next:not([hidden]))) :is(.so-learn,.so-grow) {top:calc(var(--hud,94px) + 8px)}
+@media(orientation:landscape) and (max-height:480px) {.so-learn.so-learn {left:330px;translate:none;max-width:min(360px,calc(100vw - 540px))}
+  body:has(.fieldHud) :is(.so-learn,.so-grow) {left:10px;translate:none;max-width:310px;top:108px}}
+
+@media(orientation:portrait) {body.sz:not(.sztalk) #stage:has(#next) #rwtoast {justify-self:start;margin-left:8px;box-sizing:border-box;max-width:calc((100vw - var(--col) - 36px) / var(--rwz,1))}}

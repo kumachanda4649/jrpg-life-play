@@ -186,3 +186,5 @@ html body.fudeon #gd-strip{visibility:hidden!important}
 html body.asobi :is(#lead,#pad,#yusen,#next,#hane,#gd-strip,#side #team,.tm-palette){display:none!important}
 html.pare body.asobi .tm-palette.tm-palette{display:none!important}
 @media(orientation:landscape) and (max-height:480px){html body.sz.asobi:not(.sztalk) #ui #say{top:158px!important;left:8px!important;width:232px!important}}
+
+@media(orientation:portrait){body.sz #side:not(.reading,.fighting) #where{left:auto;min-width:calc(100% + 6px);width:max-content;max-width:140px}}

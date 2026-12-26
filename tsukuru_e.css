@@ -1,0 +1,81 @@
+
+#main .bench .dock { position:static; width:100% }
+.bench .cards,.gbench .cards { margin-bottom:2.6em }
+#main:has(.bench) .stage .scene { max-height:130px; overflow:hidden }
+#main:has(.bench) .stage .scene canvas { object-fit:cover; object-position:50% 67%; height:130px }
+#app:not(.ts-still) .slot:has(.star) .ic { animation:ts-in .2s steps(5) }
+@keyframes ts-in { from { transform:translateY(-9px) } }
+#over .ts-made { --edge:#f4c568; width:min(100%,520px); gap:10px; padding:14px; border:2px solid var(--edge); background:#202342; color:#fff4dc;box-shadow:0 0 0 3px #111329,0 0 0 5px #9b744d }
+#over .ts-made.ts-mix { --edge:#74e3c2 }
+#over .ts-made.ts-cook { --edge:#ffac68 }
+#over .ts-made.ts-smith { --edge:#92c9ff }
+#over .ts-made.ts-sew { --edge:#ff9caa }
+#over .ts-made.ts-wood { --edge:#efbb70 }
+.ts-made .result {align-items:center; gap:13px}
+.ts-made .result h3 {font-size:17px;line-height:1.42;overflow-wrap:anywhere}
+.ts-made .result .grade {font-size:21px;line-height:1.4}
+.ts-made .grand {grid-template: minmax(0,1fr) / minmax(0,1fr);place-items:center;width:108px;height:108px;overflow:hidden;position:relative;flex:none;border-color:var(--edge);background:#11142d;box-shadow:inset 0 0 0 4px #353859}
+.ts-made .grand::after {content:"";position:absolute;inset:0;border:5px solid var(--edge);opacity:.14;pointer-events:none}
+.ts-record .grand {border-color:#ffce73;background:linear-gradient(150deg,#43335b,#212242 65%);box-shadow:inset 0 0 0 3px #785141}
+.ts-ribbon {display:inline-block;background:#ffd481;color:#482843;font-size:13px;padding:2px 10px;clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%)}
+.ts-source {display:flex;flex-wrap:wrap;gap:4px;background:#151731;padding:7px 2px;border-block:1px solid #535576}
+.ts-source .ic {grid-row:span 2}
+.ts-source b {color:#ffd479;font-size:12px}
+.ts-made .ts-trait,.ts-made .ts-use {color:#a7f2dc;font-size:15px;font-weight:bold}
+.ts-made ul:empty {display:none}
+.ts-made .ts-next {font-size:15px;color:#ffe1a1;min-height:44px}
+.ts-made .acts {display:flex;flex-wrap:wrap;gap:8px;margin-bottom:2.3em}
+.ts-made .acts button {flex:1 1 42%;min-height:50px;font-size:16px;padding:6px}
+.ts-made .acts button[data-act=gwear],.ts-made .acts button[data-act=gback]{flex-basis:100%}
+.ts-enter .grand>* {animation:ts-rise .42s steps(8)}
+.ts-enter.ts-sew .grand>* {animation-name:ts-spread}
+.ts-enter.ts-smith .grand>* {animation-name:ts-cool}
+.ts-enter.ts-wood .grand>* {animation-name:ts-fit}
+.ts-enter .grand::after {animation:ts-edge .5s steps(8)}
+@keyframes ts-rise {0%{transform:translateY(90%)}70%{transform:translateY(-5%)}}
+@keyframes ts-spread {0%{clip-path:inset(12% 44%)}100%{clip-path:inset(0)}}
+@keyframes ts-cool {0%{filter:sepia(1) saturate(5)}100%{filter:none}}
+@keyframes ts-fit {0%{transform:translateX(-55%)}}
+@keyframes ts-edge {0%{opacity:.8;transform:scale(.65)}100%{opacity:.14}}
+@media(max-height:680px){
+ #over .ts-made {gap:6px;padding:10px}
+ .ts-made .grand {width:84px;height:84px}
+
+ #main:has(.bench) .scene {display:none}
+}
+@media(prefers-reduced-motion:reduce){#app .slot .ic,.ts-made *{animation:none!important}}
+
+#over .ts-made .plate.grand {background:linear-gradient(135deg,#35395e,#14162f 72%);border-color:var(--edge)}
+#over .ts-record .plate.grand {background:linear-gradient(145deg,#825642,#362941 66%);border-color:#ffd374}
+.ts-made .ts-source>div {display:flex;flex:1 0 90px;flex-direction:column;align-items:center;gap:1px;text-align:center;font-size:13px;line-height:1.35}
+.ts-made .ts-source>div+div {border-left:1px solid #383c61}
+.ts-made .ts-source b {line-height:1.2}
+
+.ts-made .ts-source>div span:not(.ic){text-wrap:balance}
+.ts-made .result h3 {text-wrap:balance}
+.ts-enter.ts-mix .grand::before,.ts-enter.ts-cook .grand::before {
+ content:"";position:absolute;bottom:0;width:90%;height:32%;z-index:1;
+ background:linear-gradient(#fcdb95 0 9%,#352541 9% 20%,var(--edge) 20% 29%,#333457 29% 75%,#1a1731 75%);
+ clip-path:polygon(0 0,100% 0,100% 24%,92% 24%,92% 67%,80% 67%,80% 85%,70% 85%,70% 100%,30% 100%,30% 85%,20% 85%,20% 67%,8% 67%,8% 24%,0 24%);
+ animation:ts-pot .48s steps(8) both
+}
+@keyframes ts-pot {0%,45%{transform:translateY(0)}100%{transform:translateY(110%)}}
+.ts-summary,.ts-more {display:grid;gap:9px;align-content:start;min-width:0}
+.ts-made .ts-trait {font-size:14px;text-wrap:pretty}
+.ts-made .ts-more ul:empty {display:none}
+.ts-made .ts-more .acts {margin:0 0 2.1em;position:static;padding:0;border:0}
+.ts-made .ts-more .acts button {min-width:0}
+@media(max-height:680px) {
+ .ts-summary,.ts-more {gap:6px}
+ .ts-made .ts-more .acts {margin-bottom:1.8em}
+}
+@media(max-height:480px) and (min-width:640px){
+ #over .box.ts-made {display:grid;width:min(96vw,820px);grid-template-columns:1fr 1fr;gap:18px;align-items:start;padding:14px}
+ .ts-made .ts-summary {gap:10px}
+ .ts-made .ts-more {gap:8px}
+ .ts-made .ts-use {font-size:14px}
+ .ts-made .ts-more .acts {margin-bottom:1.5em}
+}
+
+#over .ts-made .grand .fine {width:90%;height:90%;min-height:0;min-width:0;max-height:100%}
+.rec.lack .ts-where {display:block;color:#f5d8ad;font-size:13px;line-height:1.5;text-align:left}

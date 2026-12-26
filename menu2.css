@@ -92,3 +92,6 @@ body.sz #side:not(.reading,.fighting) #pad #szmore.m2news{padding-right:18px}
  #extra .m2grid button{gap:6px;font-size:21px}
  .m2grid small{font-size:16px}
 }
+
+@media(orientation:portrait){.m2grid #m2stat{grid-column:1/-1}}
+@media(orientation:landscape){.m2grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
