@@ -1,0 +1,22 @@
+
+#dekiLog {position:absolute;z-index:3;left:var(--al,10px);top:200px;display:flex;flex-direction:column;gap:2px;align-items:flex-start;max-width:min(344px,60vw);min-height:0;padding:0;margin:0;border:0;background:none;text-align:left;pointer-events:auto;transition:opacity .8s;cursor:pointer;box-shadow:none}
+#dekiLog[hidden], body:is(.sztalk,.sztitle,.szread,.szopen,.szfield,.szturn,.asobi) #dekiLog {display:none}
+#dekiLog span {box-sizing:border-box;max-width:100%;padding:2px 8px;border-radius:3px;background:#14183ab8;color:#fff6df;font-size:13px;line-height:18px;text-shadow:1px 1px #0d0b1c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#dekiLog span:not(:last-child) {opacity:.78}
+#dekiLog.usui {opacity:.5}
+#logMado {box-sizing:border-box;width:min(560px,100vw - 24px);height:min(720px,100dvh - 32px);max-width:none;max-height:none;margin:auto;padding:12px;border:2px solid #f6dfae;border-radius:0;outline:2px solid #17203f;background:#10163a;color:#f4ecd8;font-size:15px;line-height:1.6}
+#logMado[open] {display:flex;flex-direction:column;gap:10px}
+#logMado::backdrop {background:#050a24a8}
+#logMado .logAtama {display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #6f7fb0;padding-bottom:8px}
+#logMado .logAtama strong {color:#ffd68a;font-size:20px;font-weight:400}
+#logMado button, #logMenu {min-height:44px;padding:4px 14px;border:1px solid #8ea6d8;border-radius:2px;background:#26356a;color:#fff3d6;font:inherit;font-size:15px;cursor:pointer}
+#logMado .logWake {display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#logMado .logWake button {padding:4px 2px}
+#logMado .logWake button[aria-pressed=true] {background:#ffd68a;color:#2b1d16;border-color:#fff1c8}
+#logMado .logList {flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:6px}
+#logMado p {margin:0;padding:5px 4px;border-bottom:1px solid #2c3866;overflow-wrap:anywhere}
+#logMado time {display:inline-block;min-width:44px;margin-right:8px;color:#a9b8dc;font-size:13px}
+#logMado b {margin-right:8px;color:#ffd68a;font-weight:400}
+#logMado .log-tatakai span {color:#ffd9cc}
+#logMado .logNashi {border:0;color:#a9b8dc}
+#logMenu {margin-left:auto;margin-right:8px}

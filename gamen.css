@@ -109,7 +109,7 @@ html body.sz :is(.gameClock,.friends,.friendDialog,#team,#next,#yusen,#pilot,#sz
   clip-path: none;
 }
 .gameClock,.friends { display: none; }
-html body.sz:not(.sztalk,.sztitle,.szread,.szfield,.szturn,.szopen,.asobi) #atlas .gameClock {
+html body.sz:not(.sztalk,.sztitle,.szread,.szfield,.szturn,.szopen,.asobi) #atlas .gameClock, html[data-an="3"] body.sz.szopen:not(.sztalk,.sztitle,.szread,.szfield,.szturn,.asobi) #atlas .gameClock {
   display: grid;
   grid-template-columns: var(--dial) 1fr auto;
   align-content: center;
@@ -264,7 +264,17 @@ html body.sz.sz:has(#kuzure:not([hidden])) #atlas .hurt { margin-top: 42px; }
 }
 @media (orientation:portrait) and (max-height:700px) {
   html body.sz:has(#kuzure:not([hidden])) .hurt p:nth-child(n+4) { display: none; }
-}html body.sz #ui #lead {
+}
+
+html body.sz.szread #stage:has(>#rwtoast)>#gd-strip:not(.over) { visibility: hidden; }
+
+html body.sz { --fuchi-usui: .42; --fuchi-koi: .8; }
+@media (orientation:landscape) { html body.sz { --fuchi-usui: .34; --fuchi-koi: .64; } }
+html body.sz #hpFuchi.on { box-shadow: inset 0 0 0 5px #ff4a38,inset 0 0 74px 18px #e2231a; animation: hpFuchiYukkuri 1.8s ease-in-out infinite alternate; }
+@keyframes hpFuchiYukkuri { from { opacity: var(--fuchi-usui); } to { opacity: var(--fuchi-koi); } }
+html body.sz #stage .fieldHud .stats .mate:first-child[data-hp="6"] { background: #6d1c2ef2; box-shadow: 0 0 0 2px #ff5a45,0 0 14px 3px #ff3a2a; }
+@media (prefers-reduced-motion:reduce) { html body.sz #hpFuchi.on { animation: none; opacity: calc((var(--fuchi-usui) + var(--fuchi-koi)) / 2); } }
+html body.sz #ui #lead {
   left: var(--al);
   right: auto;
   top: calc(var(--map-top) + var(--m) + 36px) !important;

@@ -1,0 +1,48 @@
+
+
+html[data-narabi="1"] body.sz.sz {
+  --migi:calc(var(--al) + var(--clock-width) + 8px); --hako:calc((100vw - var(--migi) - var(--ar) - 8px) / 2);
+  &:not(.sztalk,.sztitle,.szread,.szopen,.reading) #side#side #pad#pad {position:fixed!important;inset:var(--at) auto auto var(--migi)!important;width:var(--hako)!important;margin:0!important}
+  & #side#side #pad#pad #szmore {width:100%!important;height:var(--clock-height)!important;min-height:0!important}
+  & #ui#ui #lead#lead, & #fight#fight .fieldPanel .fieldTop>button:first-child {position:fixed!important;inset:var(--at) auto auto calc(var(--migi) + var(--hako) + 8px)!important;width:var(--hako)!important;height:var(--clock-height)!important;margin:0!important;translate:none!important;transform:none!important}
+  & #ui#ui #lead#lead #pilot {width:100%!important;height:100%!important;min-height:0!important}
+}
+
+html[data-narabi="2"] body.sz.sz {
+  --auto-y:calc(var(--menu-y) + 51px + 8px);
+  &:not(.sztalk,.sztitle,.szread,.szopen,.szturn,.asobi) #ui#ui#ui#ui :is(#next,#yusen):not([hidden]) {position:fixed!important;inset:var(--at) var(--ar) auto calc(var(--al) + var(--clock-width) + 8px)!important;width:auto!important;height:var(--clock-height)!important;min-height:0!important;box-sizing:border-box}
+  &:not(.yu,.sztalk,.sztitle,.szread,.szopen,.szturn,.asobi) #ui#ui#ui#ui #next:not([hidden]), &.yu:not(.sztalk,.sztitle,.szread,.szopen,.szturn,.asobi) #ui#ui#ui#ui #yusen:not([hidden]) {display:flex!important}
+  &.yu #ui#ui#ui#ui #next {display:none!important}
+  & #ui#ui #lead#lead, & #fight#fight .fieldPanel .fieldTop>button:first-child {position:fixed!important;inset:var(--auto-y) var(--ar) auto auto!important;width:var(--m)!important;height:51px!important;margin:0!important;translate:none!important;transform:none!important}
+  & #ui#ui #lead#lead #pilot {width:100%!important;height:100%!important;min-height:0!important;padding:0 2px!important}
+  & #anNext {display:none!important}
+  & #stage #rwrecap {display:none!important}
+}
+
+
+@media (orientation:landscape) and (max-height:559px) {
+  html[data-narabi="1"] body.sz.sz { --hako:80px; --party-w:calc(100vw - var(--al) - var(--ar) - var(--clock-width) - 184px)!important }
+}
+
+@media (orientation:landscape) {
+  html[data-narabi="2"] body.sz.sz {
+    --next-w:clamp(150px,23vw,300px); --party-w:calc(100vw - var(--al) - var(--ar) - var(--clock-width) - var(--next-w) - 16px)!important;
+    --auto-y:calc(var(--at) + 227px);
+    &[data-basho2] {--auto-y:calc(var(--at) + 235px)}
+    &:not(.sztalk,.sztitle,.szread,.szopen,.szturn,.asobi) #ui#ui#ui#ui :is(#next,#yusen):not([hidden]) {right:auto!important;width:var(--next-w)!important}
+  }
+}
+
+@media (orientation:landscape) and (max-height:559px) {
+  html[data-narabi="2"] body.sz.sz {
+    & #ui#ui #lead#lead, & #fight#fight .fieldPanel .fieldTop>button:first-child {inset:auto auto var(--auto-b) calc(var(--al) + 12px)!important;width:110px!important;height:48px!important}
+  }
+}
+
+@media (orientation:portrait) and (max-height:700px) {
+  html[data-narabi="2"] body.sz.sz {
+    & #ui#ui #lead#lead, & #fight#fight .fieldPanel .fieldTop>button:first-child {inset:auto auto var(--auto-b) calc(var(--al) + 12px)!important;width:110px!important;height:48px!important}
+  }
+}
+
+@media (orientation:landscape) and (max-width:740px) { html[data-narabi="2"] body.sz.sz .tm-palette {translate:-14px 0} }

@@ -1,0 +1,74 @@
+
+html[data-koyomi="1"] body.sz {
+  --clock-height: 58px;
+  @media(max-width:460px) { --clock-width:190px }
+  --face: 48px;
+  --row: 20px;
+  --navy: #142347;
+  --paper: #ffe7b7;
+  --brown: #492439;
+  --red: #962e34;
+  --pink: #ffb5b0;
+  --brass: #ffc875;
+  --sea: #103441;
+  --mint: #91efce;
+  --white: #fff7e7;
+  --shade: #0d142e;
+  &:has(.gameClock em) { --clock-height: 76px; }
+  @media (min-width:700px) and (min-height:600px) {
+    --clock-height: 68px;
+    --row: 25px;
+    &:has(.gameClock em) { --clock-height: 92px; }
+  }
+  & #side #atlas button.gameClock {
+    grid-template-columns: var(--face) 1fr auto;
+    grid-template-rows: repeat(2,var(--row));
+    grid-auto-rows: var(--row);
+    gap: 0 4px;
+    padding: 3px 5px 3px 3px;
+    background: var(--navy);
+    border: 1px solid var(--sky);
+    box-shadow: inset 0 0 0 2px var(--shade),0 2px var(--shade);
+    color: var(--white);
+    text-shadow: none;
+    font-weight: normal;
+    & canvas:not(.tokeiE) { display:none }
+    & .tokeiE { grid-area:1/1/3/2; width:var(--face); height:var(--face); }
+    & >span { display:contents }
+    & b, & span span, & em { justify-self:start; padding:0 }
+    & b { grid-area:1/2/2/-1; color:var(--sky); }
+    &.holiday b { color:var(--pink); text-decoration:underline; text-underline-offset:2px }
+    & span span { grid-area:2/2/3/3 }
+    & strong { grid-area:2/3; color:var(--white); border-color:var(--sky); font-size:inherit }
+    & em { grid-area:3/1/4/-1; justify-self:stretch; text-align:center; color:var(--brass); background:var(--shade); line-height:var(--row) }
+    &:has(em) .tokeiE { grid-row:1/4 }
+    &:has(em) em { margin-left:calc(var(--face) + 4px) }
+    @media(max-width:460px) {
+      &:has(em) .tokeiE { grid-row:1/3 }
+      &:has(em) em { margin:5px 0 0; line-height:17px }
+      & strong { padding-left:3px }
+    }
+  }
+}
+html[data-koyomi="1"] body.sz #side #atlas button.gameClock {
+  @media(max-width:460px) { & span span { font-size:13px; letter-spacing:-.4px } }
+  &[data-sky=night] {
+    background:#273866;
+    border-color:#ffdc91;
+    box-shadow:inset 0 0 0 1px #e5ad69,inset 0 0 0 3px #101831,0 2px #0d142e;
+  }
+  &[data-sky=night] b { color:#fff6da }
+  & strong {
+    grid-area:2/3; display:flex; align-items:center; gap:2px; word-spacing:-6px;
+    height:21px; padding:0 2px; border:0; border-radius:3px;
+    line-height:17px; font-size:13px; color:#42213a; background:#ffdf94;
+    box-shadow:inset 0 2px #fff3bf,inset 0 -2px #bd793d;
+  }
+  & strong::before {
+    content:""; width:15px; height:14px; margin:0;
+    border:2px solid #492439; border-top:4px solid #aa3841;
+    background:repeating-linear-gradient(90deg,transparent 0 2px,#fff9dc 2px 5px) 2px 0,
+      repeating-linear-gradient(#fff9dc 0 2px,#492439 2px 4px,#fff9dc 4px 5px);
+    box-sizing:border-box;
+  }
+}

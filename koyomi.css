@@ -1,0 +1,69 @@
+
+html[data-koyomi="1"] #side.reading:has(.koOpen[aria-expanded=true]) { overflow:hidden }
+html[data-koyomi="1"] body.sz #book #pages .koyomi {
+  --ink:#402434; --wine:#862e30; --sora:#171c35; --moji:#fff3d6; --shizuka:#bfc7e0; --kin:#ffda86;
+  max-width:none; margin:6px auto 12px; break-inside:avoid; column-span:all; color:var(--ink); font-size:14px; line-height:1.4;
+  & [hidden] { display:none!important }
+  & button { all:unset; box-sizing:border-box; cursor:pointer; -webkit-tap-highlight-color:transparent }
+  & button:focus-visible { outline:2px solid currentColor; outline-offset:-3px }
+  & b, & small, & h2, & span { font-weight:400 }
+  & small { display:block; font-size:13px; line-height:18px }
+  & canvas { display:block; image-rendering:pixelated }
+
+  & .koOpen { display:flex; align-items:center; justify-content:space-between; width:100%; min-height:46px; padding:0 12px; background:#f6dfa9; border:1px solid #a06a40; box-shadow:none }
+  & .koOpen b { font-size:18px; color:var(--ink) }
+  & .koOpen span { font-size:15px; color:var(--wine) }
+
+  & .koMen {
+    position:fixed; inset:0; margin:auto; z-index:100; box-sizing:border-box;
+    width:min(100vw - 12px,448px); height:fit-content; max-height:calc(100dvh - 8px); overflow:auto;
+    padding:14px 16px 20px; background:var(--sora); color:var(--moji);
+    border:2px solid #dcb975; box-shadow:0 0 0 100vmax #0c1023;
+  }
+  & .koAtama { display:flex; align-items:center; gap:6px; font-size:18px; height:44px; margin:0; color:var(--moji) }
+  & .koAtama b { margin-right:auto; font-size:30px; line-height:44px }
+  & .koAtama button { width:44px; height:44px; text-align:center; font-size:16px; color:var(--moji); background:none; border:0 }
+  & .koAtama button:disabled { color:#929bb9; opacity:1; cursor:default; border:0 }
+
+  
+  & .koKyou { display:grid; grid-template-columns:55px 1fr; gap:14px; align-items:center; margin:12px 0 22px; padding:0 14px; height:116px; background:#242e51 }
+  & .koKyou canvas { width:55px; height:55px }
+  & .koKyou b { display:block; font-size:26px; line-height:34px; color:var(--kin) }
+  & .koKyou small { display:inline; margin-right:8px; font-size:15px; color:var(--shizuka) }
+  & .koKyou small:empty { display:none }
+  & .koKyou .koBun p { margin:0; padding:0; color:#f4f5ff; font-size:16px; font-weight:400; line-height:22px }
+  & .koKyou p::before, & .koSaki h2::before { display:none }
+
+  & .koHyou { --week:62px; --head:72px; display:grid; grid-template-columns:repeat(var(--nagasa),minmax(0,1fr)); gap:0; background:repeating-linear-gradient(transparent 0 var(--week), #ffffff07 var(--week) calc(2 * var(--week))) 0 var(--head) / 100% calc(100% - var(--head)) no-repeat }
+  & .koMidashi { height:var(--head); text-align:center; color:color-mix(in srgb,var(--iro),white 20%) }
+  & .koMidashi canvas { width:22px; height:22px; margin:0 auto 3px }
+  & .koMidashi b { display:block; font-size:18px; line-height:23px }
+  & .koMidashi small { color:var(--shizuka) }
+  & .koHi { display:grid; grid-template-rows:26px 18px; align-content:center; padding-top:calc(var(--week) - 48px); text-align:center; gap:0; height:var(--week); font-size:24px; line-height:26px; font-weight:400; color:var(--moji) }
+  & .koHi small { color:#ffb9a3 }
+  & .koHi.sugita { color:#9ba5c4; text-decoration:none; background:none }
+  & .yasumi, & .koHi.yasumi { background:#fff0c208 }
+  & .koHi[aria-pressed=true] { background:#b1dafa; color:var(--sora) }
+  & .koHi.kyou { background:var(--kin); color:var(--sora) }
+  & .koHi:is(.kyou,[aria-pressed=true]) small { color:inherit }
+
+  & .koSaki { margin-top:16px; padding-top:12px; border-top:1px solid #495374 }
+  & .koSaki h2 { margin:0 0 6px; padding:0; border:0; font-size:15px; line-height:22px; color:var(--shizuka) }
+  & .koSaki div { display:grid; grid-template-columns:94px 1fr; font-size:16px; line-height:32px }
+  & .koSaki b { color:var(--kin) }
+
+  @media (max-height:900px) {
+    & .koMen { padding:10px 12px 12px }
+    & .koKyou { margin:8px 0 12px; padding:0 10px; height:108px }
+    & .koHyou { --week:52px; --head:68px }
+    & .koSaki { margin-top:12px; padding-top:8px }
+    & .koSaki div { grid-template-columns:86px 1fr; font-size:15px; line-height:26px }
+  }
+  @media (max-height:500px) and (min-width:650px) {
+    & .koMen { display:grid; grid-template-columns:330px 1fr; grid-template-rows:auto auto 1fr; gap:0 18px; width:min(100vw - 12px,820px); padding:10px 14px }
+    & .koHyou { grid-area:1/2/4/3; --week:56px; --head:66px }
+    & .koKyou .koBun p { font-size:14px; line-height:20px }
+    & .koSaki { margin-top:0 }
+    & .koSaki div { grid-template-columns:76px 1fr; font-size:14px }
+  }
+}
