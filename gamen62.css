@@ -1,0 +1,59 @@
+
+
+@media (orientation:portrait) and (max-height:960px) {
+  html[data-an="3"] body.sz.sz.sz:not(.szfield) {--sono:calc(var(--base) + var(--main) + 8px)!important}
+}
+
+html[data-an="3"] body.sz.sz.sz #ui#ui#ui#ui #next.kai #nexthead {display:none!important}
+html[data-an="3"] body.sz.sz.sz #ui#ui#ui#ui #next.kai :is(#nexttext,b) {display:block!important;-webkit-line-clamp:none!important;overflow:visible!important;white-space:normal!important;font-size:13px!important;line-height:16px!important}
+html[data-an="3"] body.sz.sz.sz #ui#ui#ui#ui #next.kai:not([hidden]) {padding-block:1px!important}
+
+html[data-an="3"] body.sz.sz.sz :is(#team strong,.fieldHud .mate .name)[style*="--tsumeru"] {overflow:visible!important;text-overflow:clip!important;transform:scaleX(var(--tsumeru));transform-origin:0 50%}
+
+@media (orientation:portrait) and (max-height:700px) {
+  html[data-an="3"] body.sz.sz.sz:not(.szfield,.sztalk) #ui#ui #sono:has(#leave:not([hidden])):has(#stair:not([hidden])) #act2:not([hidden]) {transform:translateX(calc(-1 * var(--m) - 10px))}
+}
+
+@media (orientation:landscape) and (max-width:740px) {
+  html[data-an="3"] body.sz.sz.sz :is(#side#side #team#team#team > div, #stage#stage#stage .fieldHud .stats .mate) {
+    grid-template-columns:minmax(0,1fr)!important;
+    & > :is(.kao,.icon) {display:none!important}
+    & :is(strong,.name), & > span:not(.kao), & .suji>span {grid-column:1!important}
+  }
+}
+
+html[data-an="3"] body.sz.sz.sz #anHands#anHands button.buki.buki {
+  position:fixed!important;width:var(--m)!important;height:48px!important;border-radius:4px!important;font-size:14px!important;line-height:1.15!important;padding:0 2px!important;
+  inset:calc(var(--auto-y,calc(var(--menu-y) + 59px)) + 59px) var(--ar) auto auto!important;
+}
+
+@media (orientation:landscape) {html[data-an="3"] body.sz.sz.sz #anHands#anHands button.buki.buki {inset:var(--menu-y) calc(var(--ar) + var(--m) + 8px) auto auto!important}}
+
+@media (orientation:portrait) and (max-height:700px) {
+  html[data-an="3"] body.sz.sz.sz #anHands#anHands button.buki.buki {inset:var(--map-top) calc(var(--ar) + var(--m) + 8px) auto auto!important}
+  html[data-an="3"][data-buki-aruki] body.sz.sz.sz {--message-width:calc(100vw - var(--al) - var(--ar) - var(--m) * 2 - 16px)!important}
+}
+
+html[data-an="3"][data-buki-aruki] body.sz.sz.sz:not(.sztalk,.sztitle,.szopen,.szread,.szturn,.asobi,.gd-open,.hj-on) #anHands#anHands {display:block!important}
+html[data-an="3"] body.sz.sz.sz:not(.szfield) #anHands#anHands button:not(.buki) {display:none!important}
+
+
+html[data-an="3"] body.sz :is(#pilot,#fight .fieldPanel .fieldTop>button:first-child) {-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+
+html[data-an="3"][data-buki-aruki] body.sz.sz.szfield:not(.sztalk,.sztitle,.szopen,.szread,.szturn,.asobi):not(:has(#rireki>div)) #stage #dekiLog#dekiLog:not([hidden]) {display:flex!important}
+
+html[data-an="3"] body.sz.sz.sz #ui#ui#ui #lead#lead {height:48px!important}
+html[data-an="3"] body.sz.sz.sz #ui#ui#ui #lead#lead #pilot {height:48px!important;margin:0!important}
+
+html[data-an="3"][data-buki-aruki] body.sz.sz.sz #anHands#anHands button:is(.cut,.spell,.guard) {display:none!important}
+html[data-an="3"][data-buki-aruki] body.sz.sz.sz:not([data-buki]) #anHands#anHands button {display:none!important}
+
+html[data-an="3"] body.sz.sz.sz.yu:not(.sztalk,.sztitle,.szread,.szopen,.szturn,.asobi) #ui#ui#ui#ui #yusen:not([hidden]) {
+  display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;align-content:center;align-items:center;gap:0 6px;padding:0 6px!important;overflow:hidden;
+  & #yuhead {grid-area:1/1;white-space:nowrap;font-size:12px;line-height:14px;padding:0 4px}
+  & #yutitle {grid-area:1/2;min-width:0;line-height:14px}
+  & #yuto:not(:empty) {grid-area:2/1/3/-1;justify-self:start;max-width:100%;font-size:12px;line-height:12px}
+  & .yuline {grid-column:1/-1;font-size:12px;line-height:12px;-webkit-line-clamp:2!important}
+}
+
+html[data-an="3"] body.sz.sz.sz #side#side #team#team#team > div:only-of-type {grid-column:span 2!important;justify-self:start!important;width:max-content!important;max-width:100%!important;min-width:calc(50% - 2px)!important}

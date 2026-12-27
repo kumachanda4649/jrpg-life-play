@@ -28,6 +28,9 @@ body:has(.fieldPanel) #side{padding:8px;overflow:auto}
 .foeBox{position:absolute;left:8px;top:8px;width:min(44%,280px)}
 .fieldHud .stats{position:absolute;right:8px;top:8px;width:min(48%,300px);display:grid;gap:5px}
 .foeBox,.mate{background:#14183abf;border:1px solid #a98c72;padding:4px 8px 6px}
+body.sz.szfield[data-nagara] :is(#acts,#ui):has(#act:not([hidden])){display:block!important}
+html body.sz.sz.sz.szfield[data-nagara] :is(#ui,#acts) #act#act#act:not([hidden]){display:flex!important;align-items:center;white-space:nowrap!important;width:auto!important;max-width:min(260px,60vw)!important;visibility:visible!important;position:fixed!important;left:auto!important;right:12px!important;top:auto!important;bottom:calc(76px + env(safe-area-inset-bottom) + 33vh)!important;transform:none!important;z-index:30!important;pointer-events:auto!important}
+@media(orientation:landscape) and (max-height:480px){html body.sz.sz.sz.szfield[data-nagara] :is(#ui,#acts) #act#act#act:not([hidden]){right:186px!important;bottom:84px!important}}
 .target{color:#ffd58c}.bar{height:7px;margin-top:3px;background:#0b0c1c;box-shadow:0 0 0 1px #000}
 .bar+.bar{height:4px}
 .fill{height:100%;background:linear-gradient(#9cf08c 40%,#3fa354 40%);transition:width .18s linear}

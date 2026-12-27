@@ -1,4 +1,4 @@
-﻿#makaseru {
+#makaseru {
   --gold:#ffdb87;
   --pale:#cddaf3;
   --line:#536990;
@@ -46,13 +46,12 @@
   text-align:left;align-items:center;column-gap:10px;row-gap:3px;
   min-height:90px;padding:10px 13px 12px;
 }
-#makaseru .mk-choice[role] {background:#1c294f;border-color:#50648e}
 #makaseru .mk-choice b {font-size:18px}
 .mk-art {display:grid;place-content:center;width:34px;height:34px}
 #makaseru canvas {display:block;position:static;width:auto;height:auto;zoom:2;image-rendering:pixelated}
 .mk-text {grid-column:2/-1;color:var(--pale);font-size:15px;line-height:1.5}
 .mk-state {color:var(--pale);font-size:15px}
-.mk-gold,.mk-person b,#makaseru [aria-checked=true] .mk-state {color:var(--gold)}
+.mk-gold,.mk-person b {color:var(--gold)}
 .mk-arrow {justify-self:center;margin:0}
 .mk-box {
   display:grid;place-items:center;width:23px;height:23px;
@@ -72,7 +71,7 @@
 #makaseru .mk-row {
   width:100%;background:#1d2a50;box-shadow:none;clip-path:none;
   border:0;border-bottom:1px solid var(--line);min-height:70px;
-  padding:7px 12px 9px;row-gap:0;
+  padding:7px 9px 9px;column-gap:6px;row-gap:0;
 }
 #makaseru .mk-row b {font-size:17px}
 .mk-mp {color:#99e5ff}
@@ -86,7 +85,7 @@
 .mk-partial {font-size:15px;color:var(--gold)}
 .mk-partial:empty {display:none}
 .mk-expand .mk-state {min-width:54px;text-align:right;white-space:nowrap}
-.mk-choice:not([role]) .mk-state {font-size:17px}
+.mk-choice .mk-state {font-size:17px}
 .mk-type {gap:0;background:#283965;clip-path:var(--cut);border:1px solid #7186ae}
 #makaseru .mk-type button {display:flex;align-items:center;gap:10px;border:0;box-shadow:none;background:none;clip-path:none;min-height:54px}
 #makaseru .mk-expand {flex:1;align-self:stretch;gap:7px;padding-inline:10px}
@@ -96,6 +95,7 @@
 @media(min-height:1000px) {
   #makaseru .mk-type button {min-height:58px}
 }
+.mk-children .mk-box {grid-column:3}
 .mk-children {margin-left:17px;border-left:2px solid #8195bd}
 #makaseru .mk-children .mk-row {min-height:50px;grid-template-columns:34px 1fr 24px;padding:6px 18px 6px 10px}
 #makaseru .mk-children b {font-size:16px;font-weight:normal}
@@ -111,38 +111,54 @@
   #makaseru .mk-party .mk-row {padding:3px 9px;min-height:54px}
 }
 #makaseru .mk-choice {border-width:1px;box-shadow:none}
-.mk-head:has(.mk-intro) {display:grid;grid-template-columns:1fr auto;row-gap:4px;border:0;padding:0}
-.mk-intro,.mk-note {grid-column:1/-1;font-size:15px;color:var(--pale)}
-.mk-note span {display:inline-block}
-.mk-intro {padding-bottom:4px}
-.mk-choice .mk-art,.mk-party .mk-art,.mk-list>.mk-row .mk-art {grid-row:1/3}
+
+.mk-choice .mk-art,.mk-row .mk-art,.mk-row .mk-box {grid-row:1/3}
+.mk-row .mk-box {grid-column:4}
+.mk-row .mk-text {grid-column:2/4}
+.mk-upper {display:grid;gap:6px;overflow:auto;flex:none;max-height:34dvh}
+#makaseru .mk-upper .mk-row {border:1px solid var(--line);min-height:82px}
+.mk-upper+.mk-bar,.mk-reserve {border-top:2px solid #7483a5;padding-top:10px}
+.mk-label {color:var(--gold);font-size:17px}
+.mk-bar:has(.mk-label) {gap:6px}
+.mk-bar .mk-label {padding-left:4px}
+.mk-bar:has(.mk-label) button {max-width:25%}
+.mk-reserve {grid-column:1/-1;margin-top:5px;padding-inline:4px}
+.mk-reserve .mk-text {margin:3px 0 9px}
+.mk-options {display:flex;gap:5px;flex-wrap:wrap}
+#makaseru .mk-options button {flex:1 0 auto;padding:5px;font-size:15px}
+#makaseru [aria-pressed=true] {background:#ffcf74;color:#231d36;text-shadow:none;border-color:#fff4c7;box-shadow:inset 0 -3px #bc763c}
 @media(max-width:425px) {
-  .mk-choice .mk-art {grid-row:auto}
-  .mk-choice .mk-text {grid-column:1/-1;padding-left:3px}
-  #makaseru .mk-choice {padding:7px 9px;row-gap:2px}
+  .mk-row:has(.mk-text) .mk-art,.mk-row:has(.mk-text) .mk-box {grid-row:1}
+  .mk-row .mk-text {grid-column:1/-1;padding-left:3px}
+  .mk-party .mk-row .mk-art,.mk-party .mk-row .mk-box {grid-row:1/3}
+  .mk-party .mk-text {grid-column:2/4;padding-left:0}
+  .mk-label,.mk-bar .mk-total {font-size:16px;padding-left:0}
+  .mk-bar:has(.mk-label) {gap:4px}
+  .mk-bar:has(.mk-label) .mk-total {font-size:15px}
+  #makaseru .mk-bar button {font-size:15px;padding-inline:2px}
+  .mk-options {gap:3px}
+  #makaseru .mk-options button {padding-inline:3px}
+  #makaseru .mk-type .mk-check {width:48px}
+  #makaseru .mk-expand {padding-inline:6px;gap:5px}
+  #makaseru .mk-children .mk-row {padding-right:13px}
 }
 @media(min-width:740px) and (orientation:landscape) {
   #makaseru {width:min(900px,calc(100vw - 24px));padding:8px}
-  .mk-main,.mk-list {grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;column-gap:18px}
-  #makaseru[open]:has(.mk-list) {display:grid;grid-template-columns:1fr 1fr;column-gap:18px;grid-template-rows:auto minmax(0,1fr)}
-  #makaseru[open]:has(.mk-note) {grid-template-rows:auto auto minmax(0,1fr)}
-  .mk-main {grid-template-rows:repeat(4,1fr);grid-auto-flow:column;align-items:stretch}
-  .mk-main .mk-start {grid-column:2;grid-row:1}
+  #makaseru[open] {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px;grid-template-rows:auto minmax(0,1fr)}
+  .mk-main {display:contents}
   .mk-head {border:0;padding:0}
-  .mk-head .mk-back {grid-column:2;grid-row:1/3}
-  .mk-intro {grid-column:1;padding:0}
-  .mk-list {grid-column:1/-1}
+  .mk-list,.mk-upper {grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px;align-items:start}
   .mk-list:has(.mk-group) {grid-template-columns:1fr}
-  .mk-party:only-child,.mk-list>.mk-row:last-child:nth-child(odd) {grid-column:1/-1}
-}
-@media(min-width:740px) and (max-height:480px) {
-  .mk-note {text-align:center;line-height:19px}
-  #makaseru .mk-choice {min-height:66px;padding:5px 10px;row-gap:0}
-  #makaseru .mk-list>.mk-row {min-height:66px;padding:5px 10px;row-gap:3px}
+  .mk-party:only-child,.mk-row:last-child:nth-child(odd) {grid-column:1/-1}
+  #makaseru[open]:has(.mk-upper) {height:calc(100dvh - 24px)}
+  .mk-upper {grid-row:2;grid-column:1;grid-template-columns:1fr;max-height:none;align-content:start}
+  .mk-upper~.mk-list {grid-row:2;grid-column:2;grid-template-columns:minmax(0,1fr)}
+  .mk-upper+.mk-bar {border:0;padding:0}
+  #makaseru .mk-choice {min-height:min(84px,20dvh);padding:6px 12px;row-gap:2px}
+  #makaseru .mk-choice b {font-size:18px}
+  #makaseru .mk-list>.mk-row,#makaseru .mk-upper .mk-row {min-height:66px;padding:5px 10px;row-gap:3px}
   #makaseru .mk-party .mk-row {min-height:44px;padding:3px 10px;line-height:1.22}
   .mk-party .mk-text {line-height:17px}
   .mk-person {padding:0 5px;line-height:19px}
   .mk-person b {line-height:19px}
-  .mk-party .mk-box {grid-column:4;grid-row:1/3}
-  .mk-party .mk-text {grid-column:2/4}
 }
