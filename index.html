@@ -9,14 +9,14 @@
 <script>(() => {
   let touched = false, reloading = false; const on = () => { touched = true; const v = document.getElementById('han'); if (v) v.remove(); };
   for (const k of ['pointerdown', 'keydown']) addEventListener(k, on, { capture: true, once: true });
-  addEventListener('DOMContentLoaded', () => { if (touched) return; const v = document.createElement('div'); v.id = 'han'; v.textContent = 'v57'.replace('v', '版'); v.style.cssText = 'position:fixed;left:8px;bottom:6px;z-index:99999;font-size:12px;color:#fff;opacity:.6;pointer-events:none'; document.body.append(v); });
+  addEventListener('DOMContentLoaded', () => { if (touched) return; const v = document.createElement('div'); v.id = 'han'; v.textContent = 'v58'.replace('v', '版'); v.style.cssText = 'position:fixed;left:8px;bottom:6px;z-index:99999;font-size:12px;color:#fff;opacity:.6;pointer-events:none'; document.body.append(v); });
   const S = navigator.serviceWorker; if (!S) return;
   const had = !!S.controller;
   S.addEventListener('controllerchange', () => { if (had && !touched && !reloading) { reloading = true; location.reload(); } });
   const hajime = async () => {   // 2回めからは、開いた直後に新しい版を確かめる。初めてのときは、読みこみの邪魔をしないよう、終わってから
     try {
       // ブラウザーの「新しい版の確かめ」は後回しにされることがある。版の番号だけを先に読み、ちがっていたら、その版の sw.js を名指しで入れる
-      const ima = 'v57', now = had ? await fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : ima, () => ima) : ima;
+      const ima = 'v58', now = had ? await fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : ima, () => ima) : ima;
       const ver = /^v[0-9a-z.-]+$/.test(now.trim()) ? now.trim() : ima, reg = await S.register('sw.js?v=' + ver, { updateViaCache: 'none' }), go = w => { if (w && had && !touched) w.postMessage({ type: 'kaeru' }); };
       const see = w => w && w.addEventListener('statechange', () => { if (w.state === 'installed') go(w); });
       go(reg.waiting); see(reg.installing); reg.addEventListener('updatefound', () => see(reg.installing));
@@ -26,6 +26,7 @@
   had ? hajime() : addEventListener('load', hajime);
 })();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="jrpg-han" content="v58">
 <title>JRPG LIFE（統合テスト版）</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
 <style>
@@ -35,7 +36,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "DotGothic16",
 #stage{display:grid;place-items:center;background:#000;position:relative;overflow:hidden;height:min(56.25vw,60dvh)}
 #stage>*{grid-area:1/1}
 canvas{display:block}#map{image-rendering:pixelated}
-#cv{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:pointer}
+html{-webkit-tap-highlight-color:transparent}#cv{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}@media(hover:hover) and (pointer:fine){#cv{cursor:pointer}}
 #ui{position:relative;pointer-events:none}
 #say{position:absolute;inset:auto 8px 8px;background:rgba(20,18,31,.9);border:2px solid var(--ink);border-radius:4px;padding:7px 12px 9px;line-height:1.55}
 #who{color:var(--accent)}#more{float:right}
@@ -272,27 +273,27 @@ body:has(#title:not([hidden])) #side{display:none}
  #act,#act2{right:auto;left:8px}
 }
 @media(orientation:landscape) and (min-height:560px) and (max-aspect-ratio:5/3){
- body:has(#side.reading #menu:not([hidden])){
+ html:not(.sousa) body:has(#side.reading #menu:not([hidden])){
   grid-template:20.25vw auto auto 1fr/36vw minmax(0,1fr);gap:10px;
   background:#101123
  }
- body:has(#menu:not([hidden])) #ui{display:none}
- #side.reading:has(#menu:not([hidden])){display:contents}
- #side.reading:has(#menu:not([hidden])) #atlas{display:grid!important;grid-area:2/1;margin-left:10px;grid-template-columns:36% 1fr}
- #side.reading #info{display:block}
- #side.reading:has(#menu:not([hidden])) #team:not(:empty){display:grid!important;grid-area:3/1;margin-left:10px;grid-template-columns:1fr;padding:12px;gap:10px}
- #side.reading #team div{grid-template-columns:36px 1fr 1fr;gap:0 8px;font-size:14px}
- #side.reading #team strong{grid-column:2/-1}
- #side.reading #team .icon{display:block;grid-row:1/3;width:36px}
- #menu{grid-area:1/2/-1/3;overflow-y:auto;margin:8px 8px 8px 0;scrollbar-width:thin}
- #done{width:auto;display:block;margin-left:auto;position:relative}
- #list h2{margin:10px 0 4px}
- #list h2:first-child{margin:-44px 140px 0 0;min-height:44px}
- #list p{clear:both;font-size:14px}
- #list .item{padding:7px}
- #list .sub{font-size:14px;line-height:1.4}
- #list .item:first-of-type:has(+h2):not([data-group]){grid-column:1/-1}
- #list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px}
+ html:not(.sousa) body:has(#menu:not([hidden])) #ui{display:none}
+ html:not(.sousa) #side.reading:has(#menu:not([hidden])){display:contents}
+ html:not(.sousa) #side.reading:has(#menu:not([hidden])) #atlas{display:grid!important;grid-area:2/1;margin-left:10px;grid-template-columns:36% 1fr}
+ html:not(.sousa) #side.reading #info{display:block}
+ html:not(.sousa) #side.reading:has(#menu:not([hidden])) #team:not(:empty){display:grid!important;grid-area:3/1;margin-left:10px;grid-template-columns:1fr;padding:12px;gap:10px}
+ html:not(.sousa) #side.reading #team div{grid-template-columns:36px 1fr 1fr;gap:0 8px;font-size:14px}
+ html:not(.sousa) #side.reading #team strong{grid-column:2/-1}
+ html:not(.sousa) #side.reading #team .icon{display:block;grid-row:1/3;width:36px}
+ html:not(.sousa) #menu{grid-area:1/2/-1/3;overflow-y:auto;margin:8px 8px 8px 0;scrollbar-width:thin}
+ html:not(.sousa) #done{width:auto;display:block;margin-left:auto;position:relative}
+ html:not(.sousa) #list h2{margin:10px 0 4px}
+ html:not(.sousa) #list h2:first-child{margin:-44px 140px 0 0;min-height:44px}
+ html:not(.sousa) #list p{clear:both;font-size:14px}
+ html:not(.sousa) #list .item{padding:7px}
+ html:not(.sousa) #list .sub{font-size:14px;line-height:1.4}
+ html:not(.sousa) #list .item:first-of-type:has(+h2):not([data-group]){grid-column:1/-1}
+ html:not(.sousa) #list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px}
 }
 #fight .fight{border:0;box-shadow:none;background:none;padding:0;gap:6px;border-radius:0}
 #fight .party,#fight .message{padding:9px}
@@ -540,7 +541,7 @@ body.yu #lead{top:calc(var(--yuh,48px) + 12px)}body.yu #ui #dash{top:calc(var(--
 <script>try{if(localStorage.getItem("tavern-sousa")!=="old")document.documentElement.classList.add("sousa")}catch(e){document.documentElement.classList.add("sousa")}</script>
 <link rel="stylesheet" href="pare.css">
 <link rel="stylesheet" href="status_open.css">
-<style>#act2{word-break:keep-all;overflow-wrap:anywhere}</style></head>
+<style>#act2{word-break:keep-all;overflow-wrap:anywhere}</style><style>#fight .fieldPanel .fieldList:has(.option),#fight .fieldPanel .fieldList .option,#fight .fieldPanel .fieldList .option button{touch-action:pan-y!important}#fight .fieldPanel .fieldList:has(.option){overscroll-behavior:contain}</style><style>#list p.okane{position:sticky;top:46px;z-index:1;margin:0 0 6px;padding:5px 8px;background:#14183a;border-bottom:1px solid #7d86c4;color:#ffe3a1}#list p.okane.heru{animation:okaneHeru 1.6s ease-out}@keyframes okaneHeru{0%,45%{color:#ff9c86}}</style><style>html,body,button,canvas{-webkit-tap-highlight-color:transparent}</style></head>
 <body>
 <main id="stage">
   <canvas id="cv" aria-label="町の景色。指を置いて、上で前へ歩き、左右で向きを変える"></canvas>
@@ -582,82 +583,84 @@ body.yu #lead{top:calc(var(--yuh,48px) + 12px)}body.yu #ui #dash{top:calc(var(--
   <section id="book" class="page" hidden><button id="shut">手帳を閉じる</button><div id="pages"></div></section>
 </aside>
 <script>if(/[?&]dev\b/.test(location.search))document.documentElement.classList.add("dev");(()=>{const glyphs=["1,1 3,3|0,6 3,6 3,12 0,15|3,12 5,14 15,14|10,0 10,12|6,1 8,3|14,1 12,3|5,5 15,5|10,5 5,10|10,5 15,10","1,3 1,8 2,11 4,13 5,13 7,10|10,3 12,4 14,8 14,10","4,0 4,8 3,11 0,15|1,4 1,8|7,3 5,6|4,9 7,13|7,1 15,1|12,1 12,14 11,15 9,15","8,3 6,3 3,4 1,7 1,10 3,12 4,12 6,10 8,5 8,3 11,3 14,6 14,10 12,13 9,14","3,0 3,3|0,3 6,3|2,3 2,9 1,13 0,15|2,6 5,6 5,14 4,15 3,15|9,0 7,5|9,2 15,2|14,4 7,8|8,8 8,15 10,14|10,7 12,12 15,15|15,7 12,10"];const g=document.getElementById("logo").getContext("2d"),dots=[];glyphs.forEach((letter,i)=>{for(const stroke of letter.split("|")){const pts=stroke.split(" ").map(p=>p.split(",").map(Number));let[x,y]=pts.shift();for(const[u,v]of pts){const n=Math.max(Math.abs(x-u),Math.abs(y-v));for(let j=0;j<=n;j++)dots.push([2+i*20+Math.round(x+(u-x)*j/n),2+Math.round(y+(v-y)*j/n)]);x=u;y=v}}});for(const[dx,dy,w,h,c]of[[-1,0,4,3,"#171329"],[-1,-1,4,3,"#382039"],[0,1,2,1,"#ae5424"],[0,0,2,1,""]]){for(const[x,y]of dots){g.fillStyle=c||(y<7?"#fffde2":y<13?"#ffe29a":"#ffb447");g.fillRect(x+dx,y+dy,w,h)}}const l=document.getElementById("lamp").getContext("2d");const palette=["","#24172c","#934323","#e59138","#ffdb72","#fffcd8","#ff7323"];["000000011111","0000001233321","00000123000321","00000130000031","00000130000031","0000001333331","000000012321","00000112333211","000012344444321","0001233334333321","0112444444444444211","1233333333333333321","0112111111111111211","00124666666666421","00123633363333621","00123633646666621","00123636644666621","00123636454666621","00123664555446621","00123645555546621","00123455555554621","00123445555544621","00123344444443321","011211111111111211","1234444444444444321","0112333333333333211","0001111233321111000","000000012321","00000000111"].forEach((row,y)=>[...row].forEach((c,x)=>{if(+c){l.fillStyle=palette[c];l.fillRect(x,y,1,1)}}))})();</script>
-<script src="sousa.js?v=v57"></script>
-<script src="data.js?v=v57"></script>
-<script src="town_data.js?v=v57"></script>
-<script src="kokoro_data.js?v=v57"></script>
-<script src="kokoro_lines.js?v=v57"></script>
-<script src="kokoro_born_data.js?v=v57"></script>
-<script src="kokoro_born.js?v=v57"></script>
-<script src="kokoro.js?v=v57"></script>
-<script src="kokoro_kuse.js?v=v57"></script>
-<script src="kokoro_net.js?v=v57"></script>
-<script src="kokoro_read.js?v=v57"></script>
-<script src="kokoro_nanori.js?v=v57"></script>
-<script src="kokoro_talk.js?v=v57"></script>
-<script src="kokoro_hero.js?v=v57"></script>
-<script src="kokoro_town.js?v=v57"></script>
-<script src="kokoro_ai.js?v=v57"></script>
-<script src="engine.js?v=v57"></script>
-<script src="mon.js?v=v57"></script>
-<script src="arts/_.js?v=v57"></script>
-<script src="sound.js?v=v57"></script>
-<script src="icons.js?v=v57"></script>
-<script src="dougu_all.js?v=v57"></script>
-<script src="pare_hyou.js?v=v57"></script>
-<script src="palette.js?v=v57"></script>
-<script src="tairiku_hashi.js?v=v57"></script>
-<script src="sono.js?v=v57"></script>
-<script src="games.js?v=v57"></script>
-<script src="faces.js?v=v57"></script>
-<script src="cast.js?v=v57"></script>
-<script src="gild_kao.js?v=v57"></script>
-<script src="hyojo_yomikae.js?v=v57"></script>
-<script src="moods.js?v=v57"></script>
-<script src="mirie_moods.js?v=v57"></script>
-<script src="cast_moods.js?v=v57"></script>
-<script src="kokoro_moods.js?v=v57"></script>
-<script src="world.js?v=v57"></script>
-<script src="sekai.js?v=v57"></script>
-<script src="demo_hyou.js?v=v57"></script>
-<script src="demo_waza.js?v=v57"></script>
+<script src="sousa.js?v=v58"></script>
+<script src="data.js?v=v58"></script>
+<script src="town_data.js?v=v58"></script>
+<script src="kokoro_data.js?v=v58"></script>
+<script src="kokoro_lines.js?v=v58"></script>
+<script src="kokoro_born_data.js?v=v58"></script>
+<script src="kokoro_born.js?v=v58"></script>
+<script src="kokoro.js?v=v58"></script>
+<script src="kokoro_kuse.js?v=v58"></script>
+<script src="kokoro_net.js?v=v58"></script>
+<script src="kokoro_read.js?v=v58"></script>
+<script src="kokoro_nanori.js?v=v58"></script>
+<script src="kokoro_talk.js?v=v58"></script>
+<script src="kokoro_hero.js?v=v58"></script>
+<script src="kokoro_town.js?v=v58"></script>
+<script src="kokoro_ai.js?v=v58"></script>
+<script src="engine.js?v=v58"></script>
+<script src="mon.js?v=v58"></script>
+<script src="arts/_.js?v=v58"></script>
+<script src="sound.js?v=v58"></script>
+<script src="icons.js?v=v58"></script>
+<script src="dougu_all.js?v=v58"></script>
+<script src="pare_hyou.js?v=v58"></script>
+<script src="palette.js?v=v58"></script>
+<script src="tairiku_hashi.js?v=v58"></script>
+<script src="sono.js?v=v58"></script>
+<script src="games.js?v=v58"></script>
+<script src="faces.js?v=v58"></script>
+<script src="cast.js?v=v58"></script>
+<script src="gild_kao.js?v=v58"></script>
+<script src="hyojo_yomikae.js?v=v58"></script>
+<script src="moods.js?v=v58"></script>
+<script src="mirie_moods.js?v=v58"></script>
+<script src="cast_moods.js?v=v58"></script>
+<script src="kokoro_moods.js?v=v58"></script>
+<script src="world.js?v=v58"></script>
+<script src="sekai.js?v=v58"></script>
+<script src="demo_hyou.js?v=v58"></script>
+<script src="demo_waza.js?v=v58"></script>
 <link rel="stylesheet" href="yatta.css">
-<script src="yatta.js?v=v57"></script>
+<script src="yatta.js?v=v58"></script>
 <link rel="preload" href="toru_e.css" as="style">
-<script src="toru_e.js?v=v57"></script>
-<script src="fude.js?v=v57" data-nova></script>
+<script src="toru_e.js?v=v58"></script>
+<script src="fude.js?v=v58" data-nova></script>
 
-<script src="gild_hon.js?v=v57"></script>
-<script src="gild_data.js?v=v57"></script>
-<script src="gild3_data.js?v=v57"></script>
-<script src="game.js?v=v57"></script>
-<script src="log.js?v=v57"></script>
+<script src="gild_hon.js?v=v58"></script>
+<script src="gild_data.js?v=v58"></script>
+<script src="gild3_data.js?v=v58"></script>
+<script src="game.js?v=v58"></script>
+<script src="log.js?v=v58"></script>
 <link rel="stylesheet" href="houkoku.css">
-<script src="houkoku.js?v=v57"></script>
-<script src="save.js?v=v57"></script>
-<script src="pare_kiroku.js?v=v57"></script>
-<script src="pick.js?v=v57"></script>
-<script src="guide_data.js?v=v57"></script>
-<script src="hajimari_data.js?v=v57"></script>
-<script src="guide.js?v=v57"></script>
-<script src="guide_ui.js?v=v57"></script>
-<script src="tsukuru_e.js?v=v57"></script>
-<script src="craft_ui.js?v=v57"></script>
-<script src="craft_link.js?v=v57"></script>
-<script src="sukiru.js?v=v57"></script>
-<script src="reward_table.js?v=v57"></script>
-<script src="reward_core.js?v=v57"></script>
-<script src="reward_ui.js?v=v57"></script>
-<script src="jobs_art.js?v=v57"></script>
-<script src="roads_data.js?v=v57"></script>
-<script src="roads.js?v=v57"></script>
+<script src="houkoku.js?v=v58"></script>
+<script src="save.js?v=v58"></script>
+<script src="pare_kiroku.js?v=v58"></script>
+<script src="pick.js?v=v58"></script>
+<script src="guide_data.js?v=v58"></script>
+<script src="hajimari_data.js?v=v58"></script>
+<script src="guide.js?v=v58"></script>
+<script src="guide_ui.js?v=v58"></script>
+<script src="tsukuru_e.js?v=v58"></script>
+<script src="craft_ui.js?v=v58"></script>
+<script src="craft_link.js?v=v58"></script>
+<script src="sukiru.js?v=v58"></script>
+<script src="reward_table.js?v=v58"></script>
+<script src="reward_core.js?v=v58"></script>
+<script src="reward_ui.js?v=v58"></script>
+<script src="jobs_art.js?v=v58"></script>
+<script src="roads_data.js?v=v58"></script>
+<script src="roads.js?v=v58"></script>
 <link rel="stylesheet" href="title2.css">
-<script src="title2.js?v=v57"></script>
+<script src="title2.js?v=v58"></script>
+<link rel="stylesheet" href="kurejitto.css">
+<script src="kurejitto.js?v=v58"></script>
 <link rel="stylesheet" href="kiroku.css">
-<script src="kiroku.js?v=v57"></script>
-<script src="main.js?v=v57"></script>
+<script src="kiroku.js?v=v58"></script>
+<script src="main.js?v=v58"></script>
 <link rel="stylesheet" href="menu2.css">
-<script src="menu2.js?v=v57"></script>
+<script src="menu2.js?v=v58"></script>
 </body>
 </html>
 

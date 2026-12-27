@@ -1,0 +1,58 @@
+
+#title .kurejittoAku{
+  position:absolute;right:max(5px,calc((100% - 200px)/4 - 37px));bottom:calc(46px + env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  box-sizing:border-box;width:min(74px,calc(50% - 114px));min-width:0;min-height:48px;margin:0;padding:3px 0;
+  border:2px solid #d3dcff;border-radius:5px;background:#101433;box-shadow:0 0 0 2px #0a0c22,inset 0 0 0 1px #3a4384;
+  clip-path:none;color:#fff;font:13px/1.25 DotGothic16,system-ui,sans-serif;letter-spacing:0;text-shadow:none;white-space:nowrap
+}
+#title .kurejittoAku span{font-size:inherit;letter-spacing:inherit;text-shadow:none}
+#title .kurejittoAku:is(:active,:focus-visible){color:#fff3b8;border-color:#ffd75e;outline:0}
+@media(max-width:380px){#title .kurejittoAku{bottom:34px;right:5px;font-size:12px}}
+#title.two:not([data-k=tate]) .kurejittoAku{
+  flex-direction:row;gap:0;width:auto;min-height:44px;padding:4px 12px;font-size:14px;
+  right:auto;left:calc(var(--mx) + 100px);transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom))
+}
+@media(min-width:700px) and (min-height:600px){
+  #title.two .kurejittoAku{width:110px;right:calc((100% - 280px)/4 - 55px);font-size:17px;min-height:60px}
+  #title.two:not([data-k=tate]) .kurejittoAku{width:auto;right:auto;left:calc(var(--mx) + 140px);bottom:calc(24px + env(safe-area-inset-bottom));min-height:50px;font-size:16px}
+}
+#kurejitto{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:8px;background:#05071acc;color:#fff;font:16px/1.55 DotGothic16,system-ui,sans-serif}
+#kurejitto[hidden],#kurejitto [hidden]{display:none}
+#kurejitto .waku{display:flex;flex-direction:column;gap:8px;box-sizing:border-box;width:min(100%,600px);max-height:100%;padding:12px;border:3px solid #fff;border-radius:6px;background:#101433;box-shadow:0 0 0 2px #0a0c22,inset 0 0 0 2px #3a4384}
+#kurejitto h3{display:flex;align-items:center;gap:10px;margin:22px 0 10px;font-size:18px;font-weight:400;color:#ffd75e}
+#kurejitto h3::after{content:"";flex:1;border-top:2px solid #485493}
+#kurejitto h3:first-child{margin-top:0}
+#kurejitto section{margin:0 0 14px}
+#kurejitto h4{text-wrap:balance;margin:0 0 3px;font-size:16px;font-weight:400;color:#fff;overflow-wrap:anywhere}
+#kurejitto p{margin:0;color:#c4ceef;font-size:15px;white-space:pre-line;overflow-wrap:anywhere}
+#kurejitto .namae{display:inline-block;max-width:100%}
+#kurejitto a{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:7px;padding:0 12px;border:2px solid #6478b8;border-radius:4px;background:#1b2856;color:#bfe5ff;font-size:15px;text-underline-offset:4px}
+#kurejitto a::after{content:"";width:7px;height:7px;border-top:2px solid;border-right:2px solid;transform:rotate(45deg)}
+#kurejitto a:is(:focus-visible,:hover){border-color:#ffd75e;color:#fff3b8}
+#kurejitto button{min-height:46px;margin:0;padding:6px 10px;border:2px solid #5a63a0;border-radius:4px;background:#1b2150;color:#fff;font:inherit;text-align:center;box-shadow:none;clip-path:none;text-shadow:none}
+#kurejitto button:is(:hover,:focus-visible){border-color:#ffd75e;color:#fff3b8;outline:0}
+#kurejitto .yomu{display:block;width:100%;margin-bottom:8px;text-align:left}
+#kurejitto .zenbun{padding:4px 8px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.75}
+#kurejitto .apache{font:16px/1.6 Arial,sans-serif;white-space:normal}
+#kurejitto .apache p{font-size:inherit;white-space:normal;color:#e0e6fa;margin:0 0 .9em}
+#kurejitto .apache h3{display:block;font-size:16px;font-weight:bold;line-height:1.4}
+#kurejitto .apache h3::after{display:none}
+#kurejitto h2{margin:0;text-wrap:balance;font-size:19px;font-weight:400;letter-spacing:.06em;color:#ffe7ae;text-align:center}
+#kurejitto .list{overflow-y:auto;min-height:0;padding:0 9px 4px 6px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;scrollbar-color:#5a63a0 #101433;outline:0}
+#kurejitto .shita{display:flex;gap:8px;flex:none}#kurejitto .shita button{flex:1}
+@media(max-height:480px){#kurejitto .waku{gap:5px;padding:8px;width:min(100%,640px)}#kurejitto h2{font-size:16px}#kurejitto .shita button{min-height:44px}}
+
+#kurejitto .apache .edition{white-space:pre-line;text-align:center}
+#kurejitto .apache h3{text-wrap:balance}
+#kurejitto .waku:has(.zenbun) h2{font-size:clamp(16px,4.4vw,19px);letter-spacing:.02em}
+@media(hover:hover){#title .kurejittoAku:hover{color:#fff3b8;border-color:#ffd75e}}
+
+#kurejitto section p{word-break:auto-phrase;text-wrap:pretty}
+#kurejitto .zenbun .gyou{font-size:15px;line-height:1.6;color:#e0e6fa;word-break:auto-phrase}
+#kurejitto .apache .sen{overflow:hidden;white-space:nowrap;color:#6478b8}
+
+#kurejitto .oku{display:flex;flex-wrap:wrap;gap:8px;margin-top:7px}#kurejitto .oku a{margin-top:0}
+#kurejitto .oku button{min-height:44px;padding:0 12px;border-color:#6478b8;font-size:15px}
+#kurejitto h4.zen{margin:20px 0 8px}
+#kurejitto .apache .narabi{white-space:pre-line}

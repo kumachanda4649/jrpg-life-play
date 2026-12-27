@@ -113,3 +113,4 @@ body.sz #side:not(.reading,.fighting) #pad #szmore.m2news{padding-right:18px}
 .koeMado button:is(:focus-visible,:active){outline:none;border-color:#ffd176;background:#464069;color:#ffe59b}
 @media(max-height:420px){.koeMado{padding:9px 12px;width:min(560px,calc(100vw - 32px))}.koeMado p{margin-bottom:4px}.koeMado .shita{margin-top:6px}.koeMado .bou{margin:6px 0 4px}}
 
+.m2han{flex:none;text-align:right;font-size:13px;line-height:1;color:#b9c6e6;margin:-2px 4px 0 0}

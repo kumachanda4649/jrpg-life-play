@@ -71,4 +71,6 @@ body:has(.fieldHud):not(:has(#gd-strip:not([hidden]):not(.over))):not(:has(.figh
 @media(orientation:landscape) and (max-height:480px) {.so-learn.so-learn {left:330px;translate:none;max-width:min(360px,calc(100vw - 540px))}
   body:has(.fieldHud) :is(.so-learn,.so-grow) {left:10px;translate:none;max-width:310px;top:108px}}
 
+@media(orientation:portrait) and (max-width:699px){body.sz:not(:has(.fieldHud)) :is(.so-learn,.so-grow){top:max(12px,var(--nakama,12px));left:8px;translate:none;box-sizing:border-box;width:calc(100vw - var(--col) - 36px);max-width:none}body.sz:not(:has(.fieldHud)) .so-learn{gap:8px;padding:8px 10px;font-size:13px}body.sz:not(:has(.fieldHud)) .so-learn strong{font-size:16px}body.sz:not(:has(.fieldHud)) .so-learn .so-icon{width:32px;height:32px}}@media(orientation:landscape) and (max-height:480px){body.sz:not(:has(.fieldHud)) .so-learn.so-learn{top:calc(var(--yuh,44px) + 16px)}}
+
 @media(orientation:portrait) {body.sz:not(.sztalk) #stage:has(#next) #rwtoast {justify-self:start;margin-left:8px;box-sizing:border-box;max-width:calc((100vw - var(--col) - 36px) / var(--rwz,1))}}

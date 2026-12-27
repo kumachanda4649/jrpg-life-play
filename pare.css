@@ -11,4 +11,4 @@ html:not(.sousa) #tsukuru{display:none}
 #pad #tsukuru:before{display:none}#pad #tsukuru{display:flex;align-items:center;justify-content:center;gap:6px}#pad #tsukuru canvas{flex:none;width:14px;height:20px;image-rendering:pixelated}
 @media(orientation:landscape) and (max-height:480px){html.pare body.sz:not(.sztalk) #sono{flex-flow:row-reverse wrap-reverse;justify-content:flex-start;align-items:flex-end;max-width:min(46vw,300px)}}
 html.pare body.sz:has(.fieldList:not([hidden])) .tm-palette{display:none!important}
-@media(orientation:portrait) and (max-height:700px){html.pare body.sz:not(.sztalk) #sono{flex-flow:row-reverse wrap-reverse;justify-content:flex-start;align-items:flex-end;max-width:min(76vw,300px)}}
+@media(orientation:portrait) and (max-height:700px){html.pare body.sz:not(.sztalk) #sono{flex-flow:column-reverse;justify-content:flex-start;align-items:flex-end;gap:6px;max-width:min(76vw,300px)}}
