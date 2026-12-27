@@ -1,0 +1,45 @@
+
+html[data-kaiwa="1"] body.sz.sztalk #ui #say {
+  --band:44px; --foot:88px; --side:6px;   
+  --shift:calc(var(--gap,0) * var(--kw-unit));
+  &:has(#face[width="34"]) { --shift:calc(var(--gap,0) * var(--kw-sd)) }
+  isolation:isolate; overflow:visible; clip-path:none; max-height:none;
+  border:0; background:none; box-shadow:none; padding:0; max-width:1000px;
+  
+  body:has(#side.reading #menu:not([hidden])) & { display:none!important }
+  & .lines {
+    position:relative; padding:var(--band) 14px 16px; min-height:calc(var(--band) + var(--foot));
+    background:linear-gradient(115deg,#242c50,#11152e 85%); clip-path:var(--cut);
+    box-shadow:inset 0 0 0 2px #ffda91,inset 0 0 0 4px #101329,inset 0 0 0 6px #625879;
+  }
+  & #text { display:block; overflow-wrap:anywhere }
+  & #more { position:absolute; right:14px; bottom:9px; line-height:1; font-size:13px }
+  & #who {
+    position:absolute; top:9px; left:calc(128 * var(--kw-unit) - var(--shift)); right:14px;
+    display:flex; align-items:center; gap:8px; font-size:1em;
+  }
+  & #who::before { font-size:13px }
+  & #face {
+    position:absolute; bottom:calc(var(--foot) + 3px); left:calc(var(--side) - var(--shift)); z-index:1;
+    width:calc(128 * var(--kw-unit))!important; height:calc(131 * var(--kw-unit))!important;
+    max-width:none; max-height:none; margin:0; image-rendering:pixelated; filter:drop-shadow(2px 3px 0 #100e2080);
+    &[width="34"] { width:calc(34 * var(--kw-sd))!important; height:calc(39 * var(--kw-sd))!important }
+  }
+  @media (max-width:419px) {
+    --foot:78px; --band:40px; line-height:1.38; bottom:78px!important;
+    & .lines { padding-inline:12px }
+    & #who { left:0; justify-content:flex-end; white-space:nowrap; z-index:2 }   
+    & #text { letter-spacing:-.25px }
+  }
+  @media (min-width:700px) {   
+    --foot:8px; --band:48px; --side:8px;
+    & .lines { min-height:calc(3lh + var(--band) + 16px); padding-left:calc(128 * var(--kw-unit) + 10px) }
+    & #face { bottom:8px }
+    & #who { left:calc(128 * var(--kw-unit) + 10px) }
+  }
+  @media (orientation:landscape) and (max-height:480px) {   
+    --band:36px; --side:106px;
+    & .lines { padding-left:330px }
+    & #who { left:330px }
+  }
+}

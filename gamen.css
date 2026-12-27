@@ -19,7 +19,7 @@ html body.sz {
   --message-top: calc(var(--at) + max(var(--clock-height),var(--next-height,0px),var(--priority-height,0px)) + 10px);
   --beside-map: calc(var(--al) + var(--m) + 10px);
   --message-width: min(370px,100vw - var(--beside-map) - var(--ar));
-  --party-width: min(232px,100vw - var(--beside-map) - var(--ar));
+  --hurt-top: calc(var(--map-top) + var(--m) + 88px);
   --notice-left: var(--beside-map);
   --notice-top: var(--message-top);
   --auto-gap: 0px;
@@ -42,7 +42,6 @@ html body.sz {
   --log-line: 18px;
   --log-pad: 1px;
 }
-html body.sz.showParty { --notice-top: calc(var(--message-top) + var(--party-height,0px) + 8px); }
 html body.sz:has(#why:not([hidden])) { --auto-gap: calc(var(--auto-height,0px) + 6px); }
 @media (max-width:460px) {
   html body.sz {
@@ -62,10 +61,6 @@ html body.sz:has(#why:not([hidden])) { --auto-gap: calc(var(--auto-height,0px) +
   }
 }
 @media (orientation:landscape) and (max-height:500px) {
-  html body.sz.showParty {
-    --notice-left: calc(var(--beside-map) + var(--party-width) + 8px);
-    --notice-top: var(--message-top);
-  }
   html body.sz {
     --edge: 8px;
     --tile: 70px;
@@ -85,7 +80,7 @@ html body.sz:has(#why:not([hidden])) { --auto-gap: calc(var(--auto-height,0px) +
     --clock-width: 258px;
     --clock-height: 58px;
     --dial: 38px;
-    --party-width: 292px;
+    --hurt-top: calc(var(--map-top) + var(--m) + 96px);
     --menu-width: 108px;
     --menu-height: 56px;
     --action-height: 54px;
@@ -213,37 +208,63 @@ html body.sz #side:not(.reading,.fighting) #place { font-size: var(--hud-size); 
 html body.sz #side:not(.reading,.fighting) #clock { display: none; }
 
 
-html body.sz:not(.showParty) #side:not(.reading,.fighting) #team,
-html body.sz:not(.showParty) #ui #lead #tanomu,
+html body.sz #side:not(.reading,.fighting) #team,
+html body.sz #ui #lead #tanomu,
 html body.sz.szfield #ui #lead:has(#pilot[aria-pressed=false]) { display: none !important; }
-html body.sz #side:not(.reading,.fighting) #team {
-  left: var(--beside-map);
-  top: var(--message-top) !important;
-  width: var(--party-width);
-  gap: 5px;
-  padding: 6px 8px;
-  background: var(--hud-ink);
-  border: 1px solid var(--hud-line);
+
+.hurt { display: none; }
+html body.sz:not(.sztalk,.sztitle,.szread,.szfield,.szturn,.szopen,.asobi) #atlas .hurt:not(:empty) {
+  display: grid;
+  gap: 2px;
+  position: fixed;
+  top: var(--hurt-top);
+  left: var(--al);
+  width: var(--m);
+  pointer-events: none;
+  font-size: 13px;
+  line-height: 1.2;
 }
-html body.sz #side:not(.reading,.fighting) #team div strong,
-html body.sz #side:not(.reading,.fighting) #team .kane { font-size: var(--hud-size); }
-html body.sz #side:not(.reading,.fighting) #team div span {
-  font-size: calc(var(--hud-size) - 1px) !important;
-  line-height: 1.3 !important;
-  display: block;
-  overflow: visible;
-  height: auto !important;
-  color: #ddffed;
-  letter-spacing: 0;
+
+html body.sz.sz:has(.yt-box) #atlas .hurt { display: none !important; }
+.hurt p {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 15px 14px;
+  gap: 0 4px;
+  margin: 0;
+  padding: 1px 3px;
+  color: #fff6df;
+  background: #14213bf5;
+  border-left: 3px solid #7fd98a;
 }
-html body.sz #side:not(.reading,.fighting) #team div span+span { color: #c1e6ff; }
-html body.sz #side:not(.reading,.fighting) #team .kane {
-  position: absolute;
-  right: 9px;
-  top: 5px;
-  padding: 0;
+.hurt b, .hurt span { grid-area: 1/1/2/-1; white-space: nowrap; font-weight: normal; }
+.hurt b { justify-self:start }
+.hurt span { justify-self:end; font-weight:bold }
+.hurt i { align-self:center; margin-left:18px; height:6px; background: linear-gradient(90deg,var(--bar) calc(var(--rate) * 100%),#040a1b 0); }
+.hurt i::before { display:block; width:17px; text-align:left; margin:-5px 0 0 -18px; color:var(--bar); font: bold 13px/15px Arial; letter-spacing:-1px }
+.hurt .hp::before { content:'HP' }
+.hurt .mp::before { content:'MP' }
+.hurt .hp { --bar: #7fd98a; }
+.hurt .mp { --bar: #7fb2ff; }
+.hurt .warning { border-color: #ffb35c; }
+.hurt .warning .hp { --bar: #ffb35c; }
+.hurt .danger { border-color: #ff8a75; background:#561f32; box-shadow:inset 0 0 0 1px #ff967c }
+.hurt .danger .hp { --bar: #ff8a75; }
+.hurt .danger span { color: #ffb8aa; }
+@media (orientation:landscape) and (max-height:500px) {
+  html body.sz { --hurt-top: calc(var(--map-top) + var(--m) + 34px); }
+  .hurt p:nth-child(n+3) { display: none; }
 }
-html body.sz #ui #lead {
+
+html body.sz.sz:has(#kuzure:not([hidden])) #atlas .hurt { margin-top: 42px; }
+
+@media (orientation:landscape) and (max-height:500px) {
+  html body.sz.sz:has(#kuzure:not([hidden])) #atlas .hurt { margin-top: 38px; }
+  html body.sz:has(#kuzure:not([hidden])) .hurt p:nth-child(n+2) { display: none; }
+}
+@media (orientation:portrait) and (max-height:700px) {
+  html body.sz:has(#kuzure:not([hidden])) .hurt p:nth-child(n+4) { display: none; }
+}html body.sz #ui #lead {
   left: var(--al);
   right: auto;
   top: calc(var(--map-top) + var(--m) + 36px) !important;
@@ -301,10 +322,6 @@ html body.sz:not(.szfield,.szread,.sztalk) :is(.so-learn,.so-grow,.so-toast) { t
 html body.sz.sz.sz.sz:not(.szfield,.szread,.sztalk):has(#side #team) #stage>#gd-strip:not(.over) {
   top: calc(var(--notice-top) + var(--auto-gap) + var(--stack,0px)) !important;
   left: var(--notice-left) !important;
-}
-
-@media (orientation:portrait) and (max-height:700px) {
-  html body.sz.showParty #stage>#gd-strip:not(.over) { visibility: hidden; }
 }
 html body.sz #stage:has(#rwtoast) #ui #say:not(:has(#more:not([hidden]))) { visibility: hidden; }
 html body.sz #stage #ui #say #text { color: #fff5df; }
@@ -364,6 +381,8 @@ html body.sz:not(.sztalk) :is(#ui,#acts) :is(#act,#act2) {
   max-width: var(--action-width) !important;
   justify-content: center;
 }
+
+html body.sz.szfield #acts { display: none !important; }
 html body.sz:not(.sztalk) #ui #hane {
   right: var(--ar);
   border-color: #ffdc8e;
