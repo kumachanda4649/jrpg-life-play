@@ -1,0 +1,20 @@
+
+#title .demoAku{position:absolute;left:max(5px,calc((100% - 200px)/4 - 37px));bottom:calc(46px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:min(74px,calc(50% - 114px));min-width:0;min-height:48px;margin:0;padding:3px 0;border:2px solid #d3dcff;border-radius:5px;background:#101433;box-shadow:0 0 0 2px #0a0c22,inset 0 0 0 1px #3a4384;clip-path:none;color:#fff;font:13px/1.25 DotGothic16,system-ui,sans-serif;letter-spacing:0;text-shadow:none;white-space:nowrap}
+#title .demoAku[hidden]{display:none}#title .demoAku i{display:none}#title .demoAku span{font-size:inherit;letter-spacing:inherit;text-shadow:none}
+#title .demoAku:is(:active,:focus-visible){color:#fff3b8;border-color:#ffd75e;outline:0}@media(hover:hover){#title .demoAku:hover{color:#fff3b8;border-color:#ffd75e}}
+@media(max-width:380px){#title .demoAku{bottom:34px;left:5px;font-size:12px}}
+#title.two:not([data-k=tate]) .demoAku,#title.two:not([data-k=tate]):has(.demoAku:not([hidden])) .kurejittoAku{width:96px;min-height:44px;padding:4px 0;font-size:14px;right:auto;transform:none;bottom:calc(10px + env(safe-area-inset-bottom))}
+#title.two:not([data-k=tate]) .demoAku{left:var(--mx)}#title.two:not([data-k=tate]):has(.demoAku:not([hidden])) .kurejittoAku{left:calc(var(--mx) + 104px)}
+@media(min-width:700px) and (min-height:600px){
+  #title.two .demoAku{width:110px;left:calc((100% - 280px)/4 - 55px);font-size:17px;min-height:60px}
+  #title.two:not([data-k=tate]) .demoAku,#title.two:not([data-k=tate]):has(.demoAku:not([hidden])) .kurejittoAku{width:134px;min-height:50px;font-size:16px;bottom:calc(24px + env(safe-area-inset-bottom))}
+  #title.two:not([data-k=tate]) .demoAku{left:var(--mx)}#title.two:not([data-k=tate]):has(.demoAku:not([hidden])) .kurejittoAku{left:calc(var(--mx) + 146px)}
+}
+
+@media(orientation:portrait){body #tomobtn#tomobtn.daimei{bottom:calc(104px + env(safe-area-inset-bottom))}}
+@media(orientation:portrait) and (max-width:380px){body #tomobtn#tomobtn.daimei{bottom:calc(92px + env(safe-area-inset-bottom))}}
+
+@media(orientation:portrait) and (min-width:700px) and (min-aspect-ratio:73/100){
+  #title.two .t2mado{padding:12px 22px;bottom:calc(40px + env(safe-area-inset-bottom))}#title.two .t2mado button{min-height:52px}#title.two .t2shita{bottom:calc(7px + env(safe-area-inset-bottom))}
+  #title.two :is(.demoAku,.kurejittoAku){bottom:calc(40px + env(safe-area-inset-bottom))}body #tomobtn#tomobtn.daimei{bottom:calc(110px + env(safe-area-inset-bottom))}
+}

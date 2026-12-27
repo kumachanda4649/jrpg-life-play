@@ -1,0 +1,1 @@
+(()=>{const t=document.getElementById("title"),b=t&&[...t.querySelectorAll(".t2mado button")].find(b2=>b2.textContent==="デモプレイ");if(!b)return;b.classList.remove("now");b.classList.add("t2","demoAku");t.appendChild(b)})();
