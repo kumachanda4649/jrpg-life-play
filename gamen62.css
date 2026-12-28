@@ -57,4 +57,9 @@ html[data-an="3"] body.sz.sz.sz.yu:not(.sztalk,.sztitle,.szread,.szopen,.szturn,
 }
 html[data-an="3"] body.sz.sz.sz.sz.hj-on.hj-on.hj-on #ui#ui#ui#ui#ui#ui #hane#hane#hane {display:none!important}
 
+html[data-an="3"] body.sz.sz.sz.sz:not(.szfield,.sztalk) #ui#ui#ui#ui :is(#leave#leave,#stair#stair):not([hidden]) {--wa:0px;position:fixed!important;left:auto!important;bottom:auto!important;right:var(--ar)!important;top:calc(var(--menu-y) + 118px + var(--wa))!important;width:var(--m)!important;min-width:0!important;height:48px!important;min-height:0!important;margin:0!important;padding:0 2px!important;font-size:14px!important;line-height:16px!important;white-space:nowrap!important;transform:none!important;display:grid!important;place-content:center!important;text-align:center!important}
+html[data-an="3"] body.sz.sz.sz.sz:not(.szfield,.sztalk) #ui#ui#ui#ui #stair#stair:not([hidden]) {--wa:54px;font-size:12px!important}
+html[data-an="3"] body.sz.sz.sz.sz:not(.szfield,.sztalk) #ui#ui#ui#ui :is(#leave#leave,#stair#stair)>:is(canvas,img,svg,i) {display:none!important}
+@media(orientation:landscape){html[data-an="3"] body.sz.sz.sz.sz:not(.szfield,.sztalk) #ui#ui#ui#ui :is(#leave#leave,#stair#stair):not([hidden]) {right:calc(var(--ar) + var(--m) + 8px)!important;top:calc(var(--menu-y) - 20px + var(--wa))!important}}
+
 html[data-an="3"] body.sz.sz.sz #side#side #team#team#team > div:only-of-type {grid-column:span 2!important;justify-self:start!important;width:max-content!important;max-width:100%!important;min-width:calc(50% - 2px)!important}
