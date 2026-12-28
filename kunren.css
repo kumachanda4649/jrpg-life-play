@@ -1,0 +1,17 @@
+
+.knWaku{position:absolute;left:10px;top:66px;width:min(276px,calc(100vw - 120px));z-index:6;box-sizing:border-box;padding:10px 12px 12px;background:#141a3cf2;border:2px solid #f0d9a0;outline:2px solid #0a0d22;color:#fff;pointer-events:none}
+.knWaku[hidden],.knAizu[hidden]{display:none}
+.knNa{font-size:19px;font-weight:700;color:#ffd98a;padding-right:70px}.knBun{font-size:16px;line-height:1.5;margin:5px 0 9px;word-break:keep-all;overflow-wrap:anywhere}
+.knKazu{display:flex;gap:7px;align-items:center}.knKazu i{width:46px;height:14px;border:2px solid #f0d9a0;box-sizing:border-box}.knKazu i.on{background:#7fd36f}.knKazu b{margin-left:auto;font-size:21px}.knKazu.kin i{background:#ffd95a;box-shadow:0 0 9px #ffd95a}
+.knWaku .knYame{position:absolute;right:8px;top:8px;min-width:58px;min-height:44px;margin:-4px -2px 0 0;pointer-events:auto;font-size:13px;color:#ffd98a;background:#26325f;border:2px solid #8fa0d8}
+.knAizu{position:absolute;right:12px;bottom:212px;z-index:7;padding:8px 12px;font-size:17px;color:#fff;background:#141a3c;border:2px solid #ffe45c;pointer-events:none}
+.kunren.kn-kiru .oya.big,.kunren.kn-tate .oya:not(.big):not(.mag),.kunren.kn-maho .oya.mag{box-shadow:0 0 0 4px #ffe45c,0 0 14px 5px #ffe45caa!important}
+.kunren :is(#rireki,.stats,.notice){visibility:hidden!important}
+.knKuria{position:absolute;left:50%;top:30%;transform:translateX(-50%);width:min(342px,calc(100vw - 32px));z-index:9;box-sizing:border-box;padding:18px;text-align:center;background:#141a3c;border:2px solid #f0d9a0;outline:2px solid #0a0d22;box-shadow:0 0 0 200vmax #0a0d22b8;color:#fff}
+.knDai{font-size:30px;font-weight:700;color:#ffe45c;text-shadow:0 0 14px #ffb93c}.knSub{font-size:17px;margin:6px 0}.knKuria .knKazu{justify-content:center}.knKuria .knKazu b{margin-left:10px}.knHin{font-size:16px;margin:10px 0 2px;color:#a8e6a1}.knTsugi{font-size:15px;color:#c9cfe6;margin:8px 0}
+.knOsu{display:flex;gap:8px;margin-top:8px}.knOsu button{flex:1;min-height:48px;font-size:16px;color:#fff;background:#26325f;border:2px solid #8fa0d8}.knOsu button.g{background:#5b4422;border-color:#f0d9a0}
+@media(orientation:landscape) and (max-height:480px){.knWaku{top:50px;width:300px}.knKuria{top:8%}}
+
+
+body.kunren :is(#pilot,#more,#szmore,.buki,.sheathe,.fieldTop){visibility:hidden!important}
+body.kunren:has(.kn-shita) .tm-palette{box-shadow:0 0 0 3px #ffe45c,0 0 12px 4px #ffe45caa}

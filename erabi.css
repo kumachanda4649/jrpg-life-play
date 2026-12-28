@@ -1,0 +1,7 @@
+
+#team, .fieldHud .stats { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; touch-action: manipulation }
+#erabiya { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; width: 0; height: 0; border: 7px solid transparent; border-top: 9px solid #7fe3ff; border-bottom: 0; filter: drop-shadow(0 0 1px #10142c) drop-shadow(0 1px 0 #10142c) }
+#erabiya[hidden], body:is(.szread,.sztalk,.sztitle) #erabiya { display: none }
+
+body.neteiru :is(#map,#mapbox,#where,#place){visibility:hidden!important}
+body:has(#jobs) #side:not(:has(#jobs)){opacity:0!important}
