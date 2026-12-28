@@ -55,5 +55,6 @@ html[data-an="3"] body.sz.sz.sz.yu:not(.sztalk,.sztitle,.szread,.szopen,.szturn,
   & #yuto:not(:empty) {grid-area:2/1/3/-1;justify-self:start;max-width:100%;font-size:12px;line-height:12px}
   & .yuline {grid-column:1/-1;font-size:12px;line-height:12px;-webkit-line-clamp:2!important}
 }
+html[data-an="3"] body.sz.sz.sz.sz.hj-on.hj-on.hj-on #ui#ui#ui#ui#ui#ui #hane#hane#hane {display:none!important}
 
 html[data-an="3"] body.sz.sz.sz #side#side #team#team#team > div:only-of-type {grid-column:span 2!important;justify-self:start!important;width:max-content!important;max-width:100%!important;min-width:calc(50% - 2px)!important}
