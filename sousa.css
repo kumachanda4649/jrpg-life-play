@@ -165,7 +165,7 @@ html body.sz button.sono{display:flex;align-items:center;justify-content:center;
 html body.sz button.sono[hidden]{display:none}
 button.sono:before{display:none!important}
 
-html body.sz button.sono#act[data-dare]{display:grid;grid-template-columns:auto auto;gap:0 7px;justify-items:start}html body.sz button.sono#act[data-dare][hidden]{display:none}button.sono#act[data-dare] canvas{grid-row:1/3}button.sono#act[data-dare]::after{content:attr(data-dare);grid-column:2;grid-row:1;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;line-height:1.25;font-weight:400}
+html body.sz button.sono:is(#act,#act2)[data-dare]{display:grid;grid-template-columns:auto auto;gap:0 7px;justify-items:start}html body.sz button.sono:is(#act,#act2)[data-dare][hidden]{display:none}button.sono:is(#act,#act2)[data-dare] canvas{grid-row:1/3}button.sono:is(#act,#act2)[data-dare]::after{content:attr(data-dare);grid-column:2;grid-row:1;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;line-height:1.25;font-weight:400}
 button.sono canvas{flex:none;width:var(--ic,32px);height:var(--ic,32px);image-rendering:pixelated}
 body.sz.sztalk #sono{right:calc(var(--r) + var(--bw) + 60px);bottom:var(--b)}
 @media(orientation:landscape) and (max-height:480px){body.sz :is(#ui,#acts) #act{max-width:170px}body.sz:not(.sztalk) #sono{right:calc(var(--r) + 182px);bottom:var(--b);gap:8px}html body.sz #ui #sono>button{min-width:0;max-width:170px}}
