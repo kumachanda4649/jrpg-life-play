@@ -5,3 +5,6 @@
 
 body.neteiru :is(#map,#mapbox,#where,#place){visibility:hidden!important}
 body:has(#jobs) #side:not(:has(#jobs)){opacity:0!important}
+
+
+#hane.kakku i{visibility:hidden}
