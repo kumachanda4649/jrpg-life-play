@@ -452,3 +452,55 @@ html body.sz #side.reading #menu[data-kind="keijiban"].srWindow #list{grid-auto-
 #p .slot.srAki i{font-size:20px;line-height:1;color:#aab3da}
 #p .slot.srAki[aria-pressed=true]{border-color:var(--gold);background:#3b4068}
 @media (orientation:landscape) and (max-height:600px) and (min-width:600px){#p.srWindow .slot.srAki i{font-size:14px}}
+
+html.rwbig body #side#side .srWindow.srWindow,
+html.rwbig body.sz #side#side.reading:not(.fighting):has(.srWindow:not([hidden])){
+ inset:calc(var(--top) / var(--rwz,1)) 0 calc(var(--bottom) / var(--rwz,1))!important;
+ width:calc(min(640px,100vw - 16px) / var(--rwz,1))!important;
+ height:calc((100dvh - var(--top) - var(--bottom)) / var(--rwz,1))!important;
+}
+
+html.rwbig body #side#side .srWindow.srGoods.srGoods #list{grid-template-columns:repeat(auto-fill,minmax(48px,1fr))!important}
+
+html.rwbig body #side#side .srWindow.srGoods.srGoods #list .naraJ{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+
+html.rwbig body #side#side:not(.reading,.fighting)>:is(#atlas,#pad,#team){zoom:calc(1 / var(--rwz,1))}
+
+html.rwbig.rwbig body.sz.sz.sz.sz.sz:not(.sztalk) #stage#stage#stage#stage #ui#ui#ui#ui #say#say#say#say:not([hidden]),
+html.rwbig.rwbig body.sz.sz.sz.sz.sz:not(.sztalk) #stage#stage#stage#stage :is(#rwtoast#rwtoast#rwtoast,#rwrecap#rwrecap#rwrecap){max-width:calc(var(--rail-w,var(--message-width)) / var(--rwz,1))!important}
+
+html.rwbig.rwbig body dialog#makaseru#makaseru.srWindow{
+ zoom:var(--rwz,1);
+ inset:calc(var(--top) / var(--rwz,1)) 0 calc(var(--bottom) / var(--rwz,1))!important;
+ width:calc(min(640px,100vw - 16px) / var(--rwz,1))!important;
+ height:calc((100dvh - var(--top) - var(--bottom)) / var(--rwz,1))!important;
+}
+
+@media (max-width:600px){
+html.rwbig.rwbig body dialog#makaseru#makaseru .srHead>strong#mk-title,html.rwbig.rwbig body dialog#makaseru#makaseru .srHead>strong{font-size:16px!important;letter-spacing:0!important;white-space:nowrap!important}
+html.rwbig.rwbig body dialog#makaseru#makaseru#makaseru .srHead.srHead>button{width:56px!important;min-width:56px!important;padding-inline:0!important;flex:0 0 56px!important}
+html.rwbig.rwbig body dialog#makaseru#makaseru .srHead:not(:has(.srBack)):before{width:56px}
+}
+@media (max-width:430px){
+html.rwbig body dialog#makaseru#makaseru .tn-shu .mk-art{display:none}
+}
+
+.srWindow :is(.srHead,#x#x#x#x#x)>button{font-size:0!important;width:52px!important;min-width:52px!important;flex:0 0 52px!important;padding:0!important;display:inline-grid!important;place-items:center!important;place-content:center!important;line-height:0!important;text-indent:0!important}
+.srWindow :is(.srHead,#x#x#x#x#x)>button[hidden]{display:none!important}
+.srWindow :is(.srHead,#x#x#x#x#x)>button::before{content:""!important;display:block!important;position:static!important;margin:0!important;width:22px!important;height:22px!important;transform:none!important;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2012%2012'%20shape-rendering%3D'crispEdges'%3E%3Cpath%20d%3D'M2%200L6%204L10%200L12%202L8%206L12%2010L10%2012L6%208L2%2012L0%2010L4%206L0%202Z'%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2012%2012'%20shape-rendering%3D'crispEdges'%3E%3Cpath%20d%3D'M2%200L6%204L10%200L12%202L8%206L12%2010L10%2012L6%208L2%2012L0%2010L4%206L0%202Z'%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+.srWindow :is(.srHead,#x#x#x#x#x)>button.srBack::before{width:24px!important;-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2014%2013'%20shape-rendering%3D'crispEdges'%3E%3Cpath%20d%3D'M0%205L6%200V3H12L14%205V11L12%2013H4V10H11V7H6V10Z'%2F%3E%3C%2Fsvg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2014%2013'%20shape-rendering%3D'crispEdges'%3E%3Cpath%20d%3D'M0%205L6%200V3H12L14%205V11L12%2013H4V10H11V7H6V10Z'%2F%3E%3C%2Fsvg%3E")}
+.srWindow :is(.srHead,#x#x#x#x#x):not(:has(.srBack))::before,.srWindow :is(.srHead,#x#x#x#x#x):has(.srBack[hidden])::before{width:52px}
+
+@media (orientation:portrait) and (max-width:600px),(orientation:landscape) and (max-height:500px){
+html body #side#side #team#team#team:has(>div:nth-of-type(4))>div{grid-template-columns:34px minmax(0,1fr)!important;grid-template-rows:14px 17px 17px!important;align-content:start}
+html body #side#side #team#team#team:has(>div:nth-of-type(4))>div>strong{grid-column:1 / -1!important;grid-row:1!important}
+html body #side#side #team#team#team:has(>div:nth-of-type(4))>div>.icon{grid-column:1!important;grid-row:2 / 4!important;width:34px!important;height:34px!important}
+html body #side#side #team#team#team:has(>div:nth-of-type(4))>div>span{grid-column:2!important;font-size:12.5px!important;letter-spacing:-.4px!important;white-space:nowrap}
+html body #side#side #team#team#team:has(>div:nth-of-type(4))>div>span:nth-of-type(1){grid-row:2!important}
+html body #side#side #team#team#team:has(>div:nth-of-type(4))>div>span:nth-of-type(2){grid-row:3!important}
+}
+@media (orientation:portrait) and (max-width:340px){
+html body #side#side #team#team#team:has(>div:nth-of-type(4))>div{grid-template-columns:24px minmax(0,1fr)!important;padding-right:0!important}
+html body #side#side #team#team#team:has(>div:nth-of-type(4))>div>.icon{width:24px!important;height:24px!important}
+html body #side#side #team#team#team:has(>div:nth-of-type(4))>div>span{font-size:11px!important;letter-spacing:-.6px!important}
+}

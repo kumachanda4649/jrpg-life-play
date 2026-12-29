@@ -1,0 +1,108 @@
+
+
+
+dialog#makaseru[open]:has(> .tm-main) {display:flex !important;flex-direction:column;overflow:hidden !important}
+#makaseru .tm-main {
+  display:flex;flex-direction:column;gap:8px;flex:1 1 auto;min-height:0;min-width:0;
+  overflow:auto;overscroll-behavior:contain;touch-action:pan-y;
+  scrollbar-width:thin;scrollbar-color:#9caeda #101637;padding:8px;
+}
+#makaseru .tm-main > * {flex:none}
+#makaseru :where(.tm-main,.tm-shita) button {min-height:48px;min-width:48px}
+#makaseru :where(.tm-main,.tm-shita) button:disabled {opacity:.55;cursor:default}
+#makaseru .tm-ue, #makaseru .tm-shitagawa, #makaseru .tm-erabu, #makaseru .tm-rei, #makaseru .tm-mae, #makaseru .tm-mae-naka {display:flex;flex-direction:column;gap:8px}
+#makaseru .tm-ue:empty, #makaseru .tm-rei:empty {display:none}
+#makaseru .tm-mae-naka[hidden], #makaseru .tm-shita[hidden] {display:none}
+
+#makaseru .tm-ichiran {padding:8px}
+
+#makaseru .tm-ran {display:flex;gap:6px;align-items:flex-end}
+#makaseru .tm-ta {
+  flex:1;min-width:0;min-height:50px;max-height:calc(4.2em + 24px);resize:none;margin:0;
+  font:16px/1.4 DotGothic16,system-ui,sans-serif;color:#fff4da;background:#14183a;
+  border:2px solid #8887ac;border-radius:0;padding:10px 12px;
+}
+#makaseru .tm-ta::placeholder {color:#9fb0d8}
+#makaseru .tm-main .tm-kin {
+  min-height:52px;font-size:17px;font-weight:bold;
+  background:linear-gradient(#ffdc8b,#ffb650);color:#351f31;text-shadow:0 1px #ffdf9c;
+  border:2px solid #ffe7ae;box-shadow:inset 0 2px #fff4c7,inset 0 -4px #b96832;clip-path:none;
+}
+#makaseru .tm-main .mk-start {position:static}
+
+#makaseru .tm-kin .tm-naka {display:block;text-align:center}
+#makaseru .tm-kin .tm-naka b {display:inline;font-size:19px;letter-spacing:1px;color:inherit}
+#makaseru .tm-kin .tm-naka b:before {
+  content:'';display:inline-block;border:7px solid transparent;border-right:none;
+  border-left:10px solid currentColor;margin:0 9px 1px 4px;
+}
+#makaseru .tm-hiyou, #makaseru .tm-note {font-size:14px;color:var(--pale)}
+#makaseru .tm-hiyou {text-align:center}
+
+#makaseru .tm-gyou {
+  display:flex;align-items:center;gap:8px;width:100%;min-height:58px;padding:9px 10px;text-align:left;
+  background:#24325c;border:2px solid #56689a;box-shadow:none;clip-path:none;flex:none;
+}
+#makaseru .tm-gyou .mk-art {flex:none;width:38px}
+#makaseru .tm-naka {display:block;flex:1;min-width:0;overflow-wrap:anywhere}
+#makaseru .tm-naka b {display:block;font-size:17px;line-height:1.3;color:#fff6df}
+#makaseru .tm-naka small {display:block;font-size:14px;line-height:1.45;color:var(--pale);margin-top:2px}
+#makaseru .tm-no {
+  display:grid;place-items:center;flex:none;width:28px;height:28px;
+  border:2px solid var(--gold);color:var(--gold);font-weight:bold;font-size:16px;
+}
+#makaseru .tm-side {flex:none;font-size:14px;color:var(--gold);white-space:nowrap}
+#makaseru .tm-sumi {opacity:.62}
+#makaseru .tm-sumi .tm-no {background:#6fae4a;border-color:#efffc9;color:#132008}
+#makaseru .tm-tobashi {opacity:.62}
+#makaseru .tm-ima {border-color:var(--gold);background:#30407a}
+#makaseru .tm-kane {border-color:var(--gold);background:#2c2748}
+#makaseru .tm-kane b {color:var(--gold)}
+#makaseru .tm-taran, #makaseru .tm-tomari {border-color:#ffbd91;background:#2c2748}
+#makaseru .tm-taran b, #makaseru .tm-tomari b {color:#ffbd91}
+
+#makaseru .tm-botan {clip-path:none;font-size:16px;text-align:center}
+#makaseru .tm-botan .tm-naka b {font-size:16px}
+#makaseru .tm-futa {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#makaseru .tm-shita {display:flex;gap:8px;flex:none;padding:8px 8px 6px;border-top:2px solid #7483a5}
+#makaseru .tm-shita > button {flex:1 1 0}
+#makaseru .tm-reibun, #makaseru .tm-mae-atama {
+  text-align:left;font-size:16px;background:#223059;border:2px solid #6784ba;box-shadow:none;clip-path:none;
+}
+#makaseru .tm-mae-atama {display:flex;justify-content:space-between;align-items:center}
+
+#makaseru .tm-erabu .tn-card small {font-size:14px}
+
+#makaseru .tm-erabu .tn-card .mk-art {width:38px}
+#makaseru .tm-san {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#makaseru .tm-ko {
+  display:flex;flex-direction:column;align-items:center;gap:3px;min-height:78px;min-width:0;padding:8px 2px;
+  background:#1d2a50;border:1px solid #6784ba;box-shadow:none;clip-path:none;
+}
+#makaseru .tm-ko b {font-size:14px;text-align:center}
+#makaseru .tm-ko i {font-style:normal;font-size:14px;color:var(--pale)}
+#makaseru .tm-ko i.tm-aru {color:var(--gold)}
+
+
+dialog#makaseru[open].tm-kakichu {margin-top:8px}
+#makaseru.tm-kakichu :is(.tm-ue,.tm-shitagawa,.tm-shita) {display:none}
+#makaseru:not(.tm-kakichu) .tm-rei {display:none}
+
+
+#makaseru > .mk-head {grid-column:1 / -1}
+@media (max-width:389px) {
+  #makaseru .tm-erabu .tn-card {padding-inline:1px;gap:2px;letter-spacing:0}
+  #makaseru .tm-erabu .tn-card b {font-size:13px}
+}
+@media (orientation:landscape) and (max-height:600px) and (min-width:600px) {
+  #makaseru .tm-erabu .tn-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+  #makaseru .tm-san {grid-template-columns:repeat(6,minmax(0,1fr))}
+  
+  #makaseru .tm-ue {gap:5px}
+  #makaseru .tm-ue .tn-h {margin:2px 0 0}
+  #makaseru .tm-ue > .tm-gyou {min-height:50px;padding-block:3px}
+  #makaseru .tm-ue > .tm-kane {position:sticky;bottom:57px;z-index:4;box-shadow:0 10px #101637}
+  #makaseru .tm-ue > .tm-kin {position:sticky;bottom:0;z-index:4;box-shadow:inset 0 2px #fff4c7,inset 0 -4px #b96832,0 9px #101637}
+  
+  #makaseru .tm-ran {position:sticky;top:0;z-index:5;background:#101637}
+}

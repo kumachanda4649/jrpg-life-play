@@ -153,6 +153,12 @@ html body.sz.cmSemai .fieldHud .stats .mate>.suji{grid-column:1!important;grid-r
 body.sz #ui #hane{position:fixed;left:auto;top:auto;right:var(--r);bottom:var(--b);width:var(--hane);height:var(--hane);min-height:0;padding:0;border-radius:50%;border:3px solid #ffe2a8b3;background:#f0963a9e;color:#2a1420;font-size:calc(var(--hane)*.24);line-height:1.1;font-weight:400;text-shadow:none;box-shadow:none;clip-path:none;z-index:4;pointer-events:auto;touch-action:none;-webkit-user-select:none;user-select:none}body.sz #ui #hane:before{display:none}body.sz #ui #hane[hidden]{display:none!important}
 #hane i{position:absolute;font-style:normal;font-size:clamp(10px,calc(var(--hane)*.13),12px);opacity:.75}#hane i.d{bottom:9%;left:0;right:0}#hane i.l{left:7%;top:41%}#hane i.r{right:7%;top:41%}
 body.sz:has(#side.reading) #hane{display:none!important}
+
+body.sz #tobu{position:fixed;z-index:4;box-sizing:border-box;margin:0;padding:0;border-radius:50%;border:3px solid #cfe4ff;background:#2f5f9e;color:#fff;font-size:18px;font-weight:bold;clip-path:none;box-shadow:none;text-shadow:none;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+body.sz #ui #hane{font-size:17px!important}
+#tobu[hidden],#hane[hidden]+#tobu,html body.asobi #tobu{display:none!important}
+body.sz #fight .fieldPanel .fieldKeys>button.oya.tobu{background:#2f5f9e;border-color:#cfe4ff;color:#fff}
+html body.sz.sz.sz:has(#hane:not([hidden])) #sono#sono{bottom:var(--bn-ue)!important}
 .oyaUta.voice:before{content:"声を聞いています";display:block;font-size:12px;color:#ffd0d0}.oyaUta.heard:before{content:"声が届いています";color:#c8ffd0}#koeRow small{color:inherit;opacity:.85;line-height:1.5}
 
 body.sz :is(#side,#list,#book,#sp){scroll-padding-top:64px}
