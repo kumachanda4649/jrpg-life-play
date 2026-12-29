@@ -447,3 +447,8 @@ html body.sz #side.reading #menu[data-kind="keijiban"].srWindow #list{grid-auto-
  html body.sz #side.reading #menu#menu.srWindow.srGoods .srCats .icon{display:none}
  html body.sz #side.reading #menu#menu.srWindow.srGoods .srCats button{flex:1 1 auto;height:44px;align-items:end;padding:2px 5px;font-size:13px;white-space:nowrap}
 }
+
+#p .slot.srAki{border:2px dashed #8a93bd;background:#14193a}
+#p .slot.srAki i{font-size:20px;line-height:1;color:#aab3da}
+#p .slot.srAki[aria-pressed=true]{border-color:var(--gold);background:#3b4068}
+@media (orientation:landscape) and (max-height:600px) and (min-width:600px){#p.srWindow .slot.srAki i{font-size:14px}}
