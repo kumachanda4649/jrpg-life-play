@@ -1,0 +1,5 @@
+
+html body #list:not(:has(input[type=search])) p.okane{top:0}
+@media (orientation:portrait){
+html body.sz.sz.sztalk:has(#act:not([hidden])) #ui#ui #say#say#say .lines{box-sizing:border-box;padding-right:92px!important}
+}
