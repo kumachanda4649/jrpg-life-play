@@ -1,0 +1,190 @@
+
+html body.sz #side #extra dialog.m2.srWindow {
+  border:2px solid var(--rim)!important;
+  box-shadow:0 0 0 2px var(--edge), inset 0 0 0 2px var(--edge),
+             inset 0 0 0 3px var(--rim), 0 5px var(--edge)!important;
+}
+html body.sz #side #extra dialog.m2.srWindow::backdrop { background:#0b193652 }
+html body.sz #side #extra dialog.m2.srWindow > .srHead {
+  height:58px!important; min-height:58px; padding:4px 6px!important;
+  background:var(--banner)!important; border-bottom:2px solid var(--edge)!important;
+  box-shadow:inset 0 2px #ffffff50,inset 0 -2px #0003;
+}
+html body.sz #side #extra dialog.m2.srWindow #m2title { color:#fff9d8!important; text-shadow:2px 2px var(--edge); letter-spacing:3px!important }
+html body.sz #side #extra dialog.m2.srWindow #szshut {
+  background:var(--close)!important; border-color:var(--rim)!important;
+  box-shadow:inset 0 2px #ffffff55,inset 0 -3px #0004,0 2px var(--edge)!important;
+}
+
+html body.sz #side #extra dialog.m2.srWindow:not(:has(#tools[open])) {
+  --top:max(8px,env(safe-area-inset-top));
+  --bottom:max(10px,env(safe-area-inset-bottom));
+  background:repeating-linear-gradient(0deg,#fff0 0 3px,#a7531909 3px 4px),linear-gradient(90deg,#d6a766,#fff1c2 5%,#fff6d6 48%,#f6dda3 50%,#fff4cb 52%,#ffecb8 95%,#d4a361)!important;
+  --version:#59282b;
+}
+html body.sz #side #extra dialog.m2.srWindow > .m2han {
+  color:var(--version); font-weight:bold; text-shadow:none; margin:0 12px 4px;
+}
+html body.sz #side #extra dialog.m2.srWindow:not(:has(#tools[open])) > .m2grid {
+  min-height:0; padding:8px 9px 10px; gap:6px;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-rows:26px repeat(2,minmax(48px,1fr)) 26px repeat(3,minmax(48px,1fr))
+                     26px repeat(3,minmax(48px,1fr));
+  grid-auto-rows:minmax(48px,1fr);
+}
+html body.sz #side #extra dialog.m2.srWindow:not(:has(#tools[open])) > .m2grid > .srGroup { padding:0 6px; font-size:16px; gap:9px; color:var(--section) }
+html body.sz #side #extra dialog.m2.srWindow:not(:has(#tools[open])) > .m2grid > .srGroup::after { border-color:currentColor; opacity:.5 }
+html body.sz #side #extra dialog.m2.srWindow:not(:has(#tools[open])) > .m2grid > button {
+  min-height:48px!important; min-width:46px!important; padding:2px 5px!important;
+  gap:5px; font:bold clamp(14px,3.9vw,17px)/1.2 var(--font)!important;
+  color:var(--text); text-shadow:var(--shade); letter-spacing:0;
+}
+html body.sz #side #extra dialog.m2.srWindow:not(:has(#tools[open])) > .m2grid > button#tanomu b { font-size:clamp(14px,3.7vw,17px)!important }
+html body.sz #side #extra dialog.m2.srWindow:not(:has(#tools[open])) > .m2grid > button em { font:normal 12px/1.15 var(--font); color:var(--hint); text-shadow:none }
+html body.sz #side #extra dialog.m2.srWindow:not(:has(#tools[open])) > .m2grid > button > canvas, html body.sz #side #extra dialog.m2.srWindow:not(:has(#tools[open])) > .m2grid > #tsukuru > canvas { width:var(--art,28px); height:var(--art,28px); object-fit:contain }
+html body.sz #side #extra dialog.m2.srWindow:not(:has(#tools[open])) > .m2grid > :is(#m2title2,#m2hako) { grid-column:1/-1; justify-content:center!important }
+html body.sz #side #extra dialog.m2.srWindow:not(:has(#tools[open])) > .m2grid > #m2hako { order:99!important }
+
+html body.sz #side #extra dialog.m2.srWindow {
+  --label:#482528; --panel:#fff3d1; --rule:#ca965b; --rail:#93512d;
+  --back:#305e56; --fold:linear-gradient(#ad4432,#812638);
+  --key:linear-gradient(#ffefba,#edc37f); --keyInk:#472326; --lip:#bf8046;
+  --chosen:#882238; --chosenInk:#fff6c9; --empty:#805762; --fill:#ffcb50;
+  --edge:#482434; --rim:#f7cc74; --close:#8f3436;
+  --banner:repeating-linear-gradient(90deg,#fff0 0 3px,#51112620 3px 4px),linear-gradient(#c55238,#902337);
+  --text:#43262a; --hint:#68412e; --shade:0 1px #fff; --section:#802c25;
+  --tab:#932f32; --tabtext:#fff1bf;
+}
+html body.sz #side #extra dialog.m2.srWindow:not(:has(#tools[open])) > .m2grid > .srGroup::before { background:#a1362c; box-shadow:inset 2px 2px #e78440,0 0 0 1px #71242a }
+html body.sz #side #extra dialog.m2.srWindow:not(:has(#tools[open])) > .m2grid > button {
+  background:linear-gradient(90deg,#e6bc7670 0 36px,#a9693c77 36px 37px,#fff8df80 37px),#fff2ce;
+  border:1px solid #c79859; border-bottom:2px solid #a47242; border-radius:2px;
+  box-shadow:inset 0 2px #fff9da,0 1px #fff7d7; gap:9px;
+}
+html body.sz #side #extra dialog.m2.srWindow:not(:has(#tools[open])) > .m2grid > button#adv .so-portrait { margin-inline:-3px }
+html body.sz #side #extra dialog.m2.srWindow:not(:has(#tools[open])) > .m2grid > button:is(#m2title2,#m2hako,#tanomu.srWide) {
+  background:linear-gradient(#ffe5a9,#edc37f); border:2px double #995427;
+  box-shadow:inset 0 0 0 2px #fff1be; color:#6c2925;
+}
+html body.sz #side #extra dialog.m2.srWindow:not(:has(#tools[open])) > .m2grid > #m2title2::before,html body.sz #side #extra dialog.m2.srWindow:not(:has(#tools[open])) > .m2grid > #m2title2::after {
+  content:""; width:6px; height:6px; background:#ad542e; box-shadow:0 0 0 2px #f8db91,0 0 0 3px #ad542e;
+  position:absolute; left:13px; transform:rotate(45deg);
+}
+html body.sz #side #extra dialog.m2.srWindow:not(:has(#tools[open])) > .m2grid > #m2title2::after { left:auto; right:13px }
+@media (max-width:375px) {
+  html body.sz #side #extra dialog.m2.srWindow:not(:has(#tools[open])) > .m2grid { padding-inline:6px; column-gap:5px }
+  html body.sz #side #extra dialog.m2.srWindow:not(:has(#tools[open])) > .m2grid > button { gap:6px }
+}
+
+
+@media (orientation:landscape) and (min-width:700px) {
+  html body.sz #side #extra dialog.m2.srWindow:not(:has(#tools[open])) { --top:max(6px,env(safe-area-inset-top)); --bottom:max(6px,env(safe-area-inset-bottom)) }
+  html body.sz #side #extra dialog.m2.srWindow > .srHead { height:52px!important; min-height:52px; padding:1px 5px!important }
+  html body.sz #side #extra dialog.m2.srWindow:not(:has(#tools[open])) > .m2grid {
+    padding:5px 7px 4px; gap:4px 6px; --art:28px;
+    grid-template-columns:106px repeat(4,minmax(0,1fr));
+    grid-template-rows:repeat(5,minmax(46px,1fr)); grid-auto-rows:minmax(46px,1fr);
+  }
+  html body.sz #side #extra dialog.m2.srWindow:not(:has(#tools[open])) > .m2grid > .srGroup {
+    grid-column:1; grid-row:span 2; padding:3px; justify-content:center;
+    text-align:center; font-size:15px; line-height:1.55; text-wrap:balance;
+    background:var(--tab); color:var(--tabtext); box-shadow:inset 0 2px #fff4,inset 0 -3px #0002;
+  }
+  html body.sz #side #extra dialog.m2.srWindow:not(:has(#tools[open])) > .m2grid > .srGroup:first-of-type { grid-row:span 1 }
+  html body.sz #side #extra dialog.m2.srWindow:not(:has(#tools[open])) > .m2grid > .srGroup::before, html body.sz #side #extra dialog.m2.srWindow:not(:has(#tools[open])) > .m2grid > .srGroup::after { display:none }
+  html body.sz #side #extra dialog.m2.srWindow:not(:has(#tools[open])) > .m2grid > button { min-height:46px!important; font-size:15px!important; gap:5px; padding:1px 4px!important }
+  html body.sz #side #extra dialog.m2.srWindow:not(:has(#tools[open])) > .m2grid > button#tanomu b { font-size:15px!important }
+  html body.sz #side #extra dialog.m2.srWindow:not(:has(#tools[open])) > .m2grid > :is(#tanomu,#m2kekka) { grid-column:span 2; justify-content:center }
+  html body.sz #side #extra dialog.m2.srWindow:not(:has(#tools[open])) > .m2grid > #m2title2 { grid-column:2/-1 }
+  html body.sz #side #extra dialog.m2.srWindow:not(:has(#tools[open])) > .m2grid:has(> #m2hako:not([style*="display: none"])) { row-gap:2px; padding-block:2px }
+}
+html body.sz #side #extra dialog.m2.srWindow:not(:has(#tools[open])) > .m2grid > button:is(:active,:focus-visible,[aria-pressed=true]), html body.sz #side #extra dialog.m2.srWindow:not(:has(#tools[open])) #szshut:is(:active,:focus-visible) {
+  color:#342039!important; background:#ffdc79!important; text-shadow:none!important;
+  outline:2px solid #9f4219!important; outline-offset:-3px;
+  box-shadow:inset 0 3px #cf8137!important; filter:none; transform:none;
+}
+html body.sz #side #extra dialog.m2.srWindow:not(:has(#tools[open])) > .m2grid > button:is(:active,:focus-visible,[aria-pressed=true]) em { color:#492b25 }
+
+
+html body.sz #side #extra dialog.m2.srWindow:has(#tools[open]) {
+  --version:#fff1bf; --ink:var(--label); --pale:var(--label);
+  color:var(--label); text-shadow:none;
+}
+html body.sz #side #extra dialog.m2.srWindow > .srHead button.srBack {
+  background:var(--back)!important; border-color:#fff4bf!important;
+  box-shadow:inset 0 2px #fff6,inset 0 -4px #0004,0 2px var(--edge)!important;
+}
+html body.sz #side #extra dialog.m2.srWindow > .srHead button:is(.srBack,#szshut) { color:white!important }
+html body.sz #side #extra dialog.m2.srWindow > .m2opts {
+  min-height:0; padding:6px 8px; scrollbar-color:var(--rail) var(--panel);
+}
+html body.sz #side #extra dialog.m2.srWindow .m2opts :is(#tools,.m2groups,.m2group,.srControls,.rwset,.row) {
+  color:var(--label); background:transparent; border-color:var(--rule); text-shadow:none;
+}
+html body.sz #side #extra dialog.m2.srWindow .m2opts .srPref {
+  background:var(--panel); border:2px solid var(--rail);
+  box-shadow:inset 0 0 0 2px #fff6,0 2px var(--edge);
+  margin-bottom:8px;
+}
+html body.sz #side #extra dialog.m2.srWindow .m2opts :is(label,small,span,p,strong,h3) {
+  color:var(--label); text-shadow:none;
+}
+html body.sz #side #extra dialog.m2.srWindow .m2opts input { accent-color:var(--rail) }
+html body.sz #side #extra dialog.m2.srWindow .m2opts summary {
+  color:#fffbe2; background:var(--tab); text-shadow:1px 2px var(--edge);
+  padding-inline:10px; line-height:1.4; border:0;
+  box-shadow:inset 0 2px #fff4,inset 0 -3px #0003;
+}
+html body.sz #side #extra dialog.m2.srWindow #tools .srPref[open] > summary {
+  color:#fff5bf; background:var(--fold);
+  box-shadow:inset 4px 0 #ffdb6b,inset 0 2px #fff4,inset 0 -3px #0003;
+}
+html body.sz #side #extra dialog.m2.srWindow .srPref > summary::after { border-left-color:#ffde79 }
+html body.sz #side #extra dialog.m2.srWindow .m2opts button {
+  color:var(--keyInk); background:var(--key); text-shadow:var(--shade);
+  border:1px solid var(--rail); border-radius:2px; clip-path:none;
+  box-shadow:inset 0 2px #fff8,inset 0 -4px var(--lip),0 1px var(--rail);
+}
+html body.sz #side #extra dialog.m2.srWindow .m2opts button :is(span,small,strong) { color:inherit; text-shadow:inherit }
+html body.sz #side #extra dialog.m2.srWindow .m2opts button:is([aria-pressed="true"],.on) {
+  background:var(--chosen); color:var(--chosenInk); text-shadow:none;
+  border-color:var(--edge); box-shadow:inset 0 0 0 2px #ffe18b,inset 0 -5px #0003;
+}
+html body.sz #side #extra dialog.m2.srWindow .m2opts button:is([aria-pressed="true"],.on)::after {
+  content:""; position:absolute; top:4px; right:4px; width:8px; height:8px;
+  background:var(--chosenInk); clip-path:polygon(0 0,100% 0,100% 100%,66% 100%,66% 66%,33% 66%,33% 33%,0 33%);
+}
+html body.sz #side #extra dialog.m2.srWindow .srControls .vol button {
+  background:var(--fold); color:white; font:bold 20px/1 var(--font);
+  padding:0; text-shadow:1px 2px var(--edge);
+  box-shadow:inset 0 2px #fff5,inset 0 -4px #0004;
+}
+html body.sz #side #extra dialog.m2.srWindow .srControls .vol > div {
+  min-width:0; padding:3px; gap:2px; background:var(--edge);
+  box-shadow:inset 0 2px #0005,0 1px #fff;
+}
+html body.sz #side #extra dialog.m2.srWindow .srControls .vol i {
+  min-width:0; height:20px; background:var(--empty); border:0;
+  box-shadow:inset 0 2px #0004;
+}
+html body.sz #side #extra dialog.m2.srWindow .srControls .vol i.on {
+  background:var(--fill); box-shadow:inset 0 3px #fff8,inset 0 -3px #0003;
+}
+html body.sz #side #extra dialog.m2.srWindow .m2opts button:disabled { opacity:.62 }
+html body.sz #side #extra dialog.m2.srWindow :is(.m2opts,.srHead) :is(button,summary):focus-visible {
+  outline:2px solid white!important; outline-offset:-5px;
+  box-shadow:inset 0 0 0 6px #241933!important;
+}
+html body.sz #side #extra dialog.m2.srWindow :is(.m2opts,.srHead) :is(button,summary):active:not(:disabled) {
+  filter:none; background:#ffdc79!important; color:#371f25!important;
+  text-shadow:none!important; box-shadow:inset 0 4px #b76728!important;
+}
+@media (max-width:375px) {
+  html body.sz #side #extra dialog.m2.srWindow .m2opts .m2group { padding-inline:5px }
+}
+
+@media (orientation:landscape) and (min-width:700px) {
+  html body.sz #side #extra dialog.m2.srWindow:not(:has(#tools[open])) > .m2grid > button:is(#tanomu,#m2kekka) {
+    background:linear-gradient(#fff9df,#f6dda3);
+  }
+}

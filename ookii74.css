@@ -1,0 +1,4 @@
+@media (orientation:portrait){
+html[data-an="3"] body.sz.sz.sz.sz:not(.sztalk,.szfield,.sztitle,.szread,.hj-on,.asobi):has(#horub73:not([hidden])) :is(#ui,#acts) #act#act#act{right:calc(var(--ar) + 90px)!important;bottom:calc(var(--sono) + 45px)!important}
+html[data-an="3"] body.sz.sz.sz.sz:not(.sztalk,.szfield,.sztitle,.szread,.hj-on,.asobi):has(#horub73:not([hidden])) #stage#stage#stage #ui#ui #sono#sono#sono{right:calc(var(--ar) + 90px)!important;bottom:calc(var(--sono) + 99px)!important}
+}
