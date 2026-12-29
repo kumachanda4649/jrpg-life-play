@@ -1,0 +1,1 @@
+html body #list:has(input[type=search]) p.okane{position:static}
