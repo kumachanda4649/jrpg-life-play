@@ -518,3 +518,6 @@ html.rwbig #makaseru .tn-gaiyou{grid-template-columns:minmax(0,1fr);padding:4px 
 #makaseru .tn-atsume .tn-kazu:disabled{opacity:.4}
 #makaseru .tn-atsume .tn-kazu{width:76px;flex:none;justify-content:center;text-align:center;font-size:15px;color:#fff6df}
 @media (max-width:360px){#makaseru .tn-irofuda{display:none}#makaseru .tn-atsume .tn-kazu{width:60px}}
+
+#makaseru .tn-atsume:has(.tn-kazu:nth-of-type(3)) .tn-kazu{width:62px;padding-left:2px;padding-right:2px}
+@media (max-width:420px){#makaseru .tn-atsume:has(.tn-kazu:nth-of-type(3)) .tn-kazu{width:54px}}
