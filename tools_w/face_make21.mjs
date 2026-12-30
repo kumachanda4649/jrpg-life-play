@@ -1,0 +1,1 @@
+export*from"./face_make19.mjs";import{make as prior}from"./face_make19.mjs";export const make=(p,name="normal",choices={})=>p.man2==="granny"&&/^talk_/.test(name)?prior(p,name+(choices.open?"+":"-"),{}):prior(p,name,choices);
