@@ -9,12 +9,12 @@
 <script>(() => {
   let touched = false, reloading = false; const on = () => { touched = true; const v = document.getElementById('han'); if (v) v.remove(); };
   for (const k of ['pointerdown', 'keydown']) addEventListener(k, on, { capture: true, once: true });
-  addEventListener('DOMContentLoaded', () => { if (touched) return; const v = document.createElement('div'); v.id = 'han'; v.textContent = 'v86'.replace('v', '版'); v.style.cssText = 'position:fixed;left:8px;bottom:6px;z-index:99999;font-size:12px;color:#fff;opacity:.6;pointer-events:none'; document.body.append(v); });
+  addEventListener('DOMContentLoaded', () => { if (touched) return; const v = document.createElement('div'); v.id = 'han'; v.textContent = 'v87'.replace('v', '版'); v.style.cssText = 'position:fixed;left:8px;bottom:6px;z-index:99999;font-size:12px;color:#fff;opacity:.6;pointer-events:none'; document.body.append(v); });
   const S = navigator.serviceWorker; if (!S) return;
   const had = !!S.controller;
   // 遊んでいる間に新しい版が出て、まだ読んでいない物が前の版と合わなくなったときの知らせ(sw_moto.js の get から)。遊びは止めない。1分に1回まで
   let shirase = 0; S.startMessages && S.startMessages(); S.addEventListener('message', e => {
-    if (e.data && e.data.type === 'han' && e.ports[0]) { e.ports[0].postMessage('v86'); return; }   // いま動いている画面の版を答える
+    if (e.data && e.data.type === 'han' && e.ports[0]) { e.ports[0].postMessage('v87'); return; }   // いま動いている画面の版を答える
     if (!e.data || e.data.type !== 'atarashii' || Date.now() - shirase < 60000) return; shirase = Date.now(); let v = document.getElementById('atarashii'); if (v) v.remove(); v = document.createElement('div'); v.id = 'atarashii'; v.setAttribute('role', 'status');
     v.textContent = '新しい版が出ました。\n開き直すと、続きから遊べます。'; v.style.cssText = 'position:fixed;left:50%;top:calc(38vh + env(safe-area-inset-top));transform:translateX(-50%);z-index:99998;width:max-content;max-width:86vw;padding:9px 16px;font:15px/1.5 DotGothic16,system-ui,sans-serif;color:#fff4da;background:#14183af2;border:2px solid #ffcd81;pointer-events:none;text-align:center;white-space:pre-line'; document.body.append(v); setTimeout(() => v.remove(), 9000);
   });
@@ -22,7 +22,7 @@
   const hajime = async () => {   // 2回めからは、開いた直後に新しい版を確かめる。初めてのときは、読みこみの邪魔をしないよう、終わってから
     try {
       // ブラウザーの「新しい版の確かめ」は後回しにされることがある。版の番号だけを先に読み、ちがっていたら、その版の sw.js を名指しで入れる
-      const ima = 'v86', now = had ? await fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : ima, () => ima) : ima;
+      const ima = 'v87', now = had ? await fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : ima, () => ima) : ima;
       const ver = /^v[0-9a-z.-]+$/.test(now.trim()) ? now.trim() : ima, reg = await S.register('sw.js?v=' + ver, { updateViaCache: 'none' }), go = w => { if (w && had && !touched) w.postMessage({ type: 'kaeru' }); };
       const see = w => w && w.addEventListener('statechange', () => { if (w.state === 'installed') go(w); });
       go(reg.waiting); see(reg.installing); reg.addEventListener('updatefound', () => see(reg.installing));
@@ -31,10 +31,10 @@
   };
   had ? hajime() : addEventListener('load', hajime);
 })();</script>
-<script src="webp.js?v=v86"></script>
+<script src="webp.js?v=v87"></script>
 <meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="jrpg-han" content="v86">
+<meta name="jrpg-han" content="v87">
 <title>JRPG LIFE（統合テスト版）</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
 <style>
@@ -554,6 +554,8 @@ body.yu #lead{top:calc(var(--yuh,48px) + 12px)}body.yu #ui #dash{top:calc(var(--
 <link rel="stylesheet" href="status_open.css">
 <style>#act2{word-break:keep-all;overflow-wrap:anywhere}</style><style>#fight .fieldPanel .fieldList:has(.option),#fight .fieldPanel .fieldList .option,#fight .fieldPanel .fieldList .option button{touch-action:pan-y!important}#fight .fieldPanel .fieldList:has(.option){overscroll-behavior:contain}</style><style>#list p.okane{position:sticky;top:46px;z-index:1;margin:0 0 6px;padding:5px 8px;background:#14183a;border-bottom:1px solid #7d86c4;color:#ffe3a1}#list p.okane.heru{animation:okaneHeru 1.6s ease-out}@keyframes okaneHeru{0%,45%{color:#ff9c86}}</style><style>html,body,button,canvas{-webkit-tap-highlight-color:transparent}</style><style id="botan86">@media (orientation:portrait){html body #act{translate:-92px -96px!important}}</style>
 <style id="hanashi86">html body #act.okuri{opacity:0!important;pointer-events:none!important}</style>
+<style id="hayaokuri87">html body #act2.okuri{opacity:0!important;pointer-events:none!important}</style>
+<style id="maru87">html body.maru73 #act.matome{opacity:0!important;pointer-events:none!important}html body #horub73{line-height:1.15!important;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}</style>
 </head>
 <body>
 <main id="stage">
@@ -597,129 +599,129 @@ body.yu #lead{top:calc(var(--yuh,48px) + 12px)}body.yu #ui #dash{top:calc(var(--
   <section id="book" class="page" hidden><button id="shut">手帳を閉じる</button><div id="pages"></div></section>
 </aside>
 <script>if(/[?&]dev\b/.test(location.search))document.documentElement.classList.add("dev");(()=>{const glyphs=["1,1 3,3|0,6 3,6 3,12 0,15|3,12 5,14 15,14|10,0 10,12|6,1 8,3|14,1 12,3|5,5 15,5|10,5 5,10|10,5 15,10","1,3 1,8 2,11 4,13 5,13 7,10|10,3 12,4 14,8 14,10","4,0 4,8 3,11 0,15|1,4 1,8|7,3 5,6|4,9 7,13|7,1 15,1|12,1 12,14 11,15 9,15","8,3 6,3 3,4 1,7 1,10 3,12 4,12 6,10 8,5 8,3 11,3 14,6 14,10 12,13 9,14","3,0 3,3|0,3 6,3|2,3 2,9 1,13 0,15|2,6 5,6 5,14 4,15 3,15|9,0 7,5|9,2 15,2|14,4 7,8|8,8 8,15 10,14|10,7 12,12 15,15|15,7 12,10"];const g=document.getElementById("logo").getContext("2d"),dots=[];glyphs.forEach((letter,i)=>{for(const stroke of letter.split("|")){const pts=stroke.split(" ").map(p=>p.split(",").map(Number));let[x,y]=pts.shift();for(const[u,v]of pts){const n=Math.max(Math.abs(x-u),Math.abs(y-v));for(let j=0;j<=n;j++)dots.push([2+i*20+Math.round(x+(u-x)*j/n),2+Math.round(y+(v-y)*j/n)]);x=u;y=v}}});for(const[dx,dy,w,h,c]of[[-1,0,4,3,"#171329"],[-1,-1,4,3,"#382039"],[0,1,2,1,"#ae5424"],[0,0,2,1,""]]){for(const[x,y]of dots){g.fillStyle=c||(y<7?"#fffde2":y<13?"#ffe29a":"#ffb447");g.fillRect(x+dx,y+dy,w,h)}}const l=document.getElementById("lamp").getContext("2d");const palette=["","#24172c","#934323","#e59138","#ffdb72","#fffcd8","#ff7323"];["000000011111","0000001233321","00000123000321","00000130000031","00000130000031","0000001333331","000000012321","00000112333211","000012344444321","0001233334333321","0112444444444444211","1233333333333333321","0112111111111111211","00124666666666421","00123633363333621","00123633646666621","00123636644666621","00123636454666621","00123664555446621","00123645555546621","00123455555554621","00123445555544621","00123344444443321","011211111111111211","1234444444444444321","0112333333333333211","0001111233321111000","000000012321","00000000111"].forEach((row,y)=>[...row].forEach((c,x)=>{if(+c){l.fillStyle=palette[c];l.fillRect(x,y,1,1)}}))})();</script>
-<script src="sousa.js?v=v86"></script>
-<script src="data.js?v=v86"></script>
-<script src="town_data.js?v=v86"></script>
-<script src="kokoro_data.js?v=v86"></script>
-<script src="kokoro_lines.js?v=v86"></script>
-<script src="kokoro_born_data.js?v=v86"></script>
-<script src="kokoro_born.js?v=v86"></script>
-<script src="kokoro.js?v=v86"></script>
-<script src="hanashi_hyou.js?v=v86"></script>
+<script src="sousa.js?v=v87"></script>
+<script src="data.js?v=v87"></script>
+<script src="town_data.js?v=v87"></script>
+<script src="kokoro_data.js?v=v87"></script>
+<script src="kokoro_lines.js?v=v87"></script>
+<script src="kokoro_born_data.js?v=v87"></script>
+<script src="kokoro_born.js?v=v87"></script>
+<script src="kokoro.js?v=v87"></script>
+<script src="hanashi_hyou.js?v=v87"></script>
 <link rel="stylesheet" href="koyomi.css">
-<script src="koyomi.js?v=v86"></script>
-<script src="kokoro_kuse.js?v=v86"></script>
-<script src="kokoro_net.js?v=v86"></script>
-<script src="kokoro_read.js?v=v86"></script>
-<script src="kokoro_nanori.js?v=v86"></script>
-<script src="kokoro_talk.js?v=v86"></script>
-<script src="auto_hiyou.js?v=v86"></script>
-<script src="tanomu_hyou.js?v=v86"></script>
-<script src="auto_seiri.js?v=v86"></script>
-<script src="kokoro_hero.js?v=v86"></script>
-<script src="kokoro_town.js?v=v86"></script>
-<script src="kokoro_ai.js?v=v86"></script>
-<script src="engine.js?v=v86"></script>
-<script src="mon.js?v=v86"></script>
-<script src="arts/_.js?v=v86"></script>
-<script src="sound.js?v=v86"></script>
-<script src="icons.js?v=v86"></script><script src="irai.js?v=v86"></script>
-<script src="dougu_all.js?v=v86"></script>
-<script src="pare_hyou.js?v=v86"></script>
-<script src="palette.js?v=v86"></script>
-<script src="maho_pal.js?v=v86"></script>
-<script src="tairiku_hashi.js?v=v86"></script>
-<script src="sono.js?v=v86"></script>
-<script src="games.js?v=v86"></script>
-<script src="faces.js?v=v86"></script>
-<script src="cast.js?v=v86"></script>
-<script src="gild_kao.js?v=v86"></script>
-<script src="hyojo_yomikae.js?v=v86"></script>
-<script src="moods.js?v=v86"></script>
-<script src="mirie_moods.js?v=v86"></script>
-<script src="cast_moods.js?v=v86"></script>
-<script src="kokoro_moods.js?v=v86"></script>
-<script src="world.js?v=v86"></script>
-<script src="sekai.js?v=v86"></script>
-<script src="demo_hyou.js?v=v86"></script>
-<script src="demo_waza.js?v=v86"></script>
+<script src="koyomi.js?v=v87"></script>
+<script src="kokoro_kuse.js?v=v87"></script>
+<script src="kokoro_net.js?v=v87"></script>
+<script src="kokoro_read.js?v=v87"></script>
+<script src="kokoro_nanori.js?v=v87"></script>
+<script src="kokoro_talk.js?v=v87"></script>
+<script src="auto_hiyou.js?v=v87"></script>
+<script src="tanomu_hyou.js?v=v87"></script>
+<script src="auto_seiri.js?v=v87"></script>
+<script src="kokoro_hero.js?v=v87"></script>
+<script src="kokoro_town.js?v=v87"></script>
+<script src="kokoro_ai.js?v=v87"></script>
+<script src="engine.js?v=v87"></script>
+<script src="mon.js?v=v87"></script>
+<script src="arts/_.js?v=v87"></script>
+<script src="sound.js?v=v87"></script>
+<script src="icons.js?v=v87"></script><script src="irai.js?v=v87"></script>
+<script src="dougu_all.js?v=v87"></script>
+<script src="pare_hyou.js?v=v87"></script>
+<script src="palette.js?v=v87"></script>
+<script src="maho_pal.js?v=v87"></script>
+<script src="tairiku_hashi.js?v=v87"></script>
+<script src="sono.js?v=v87"></script>
+<script src="games.js?v=v87"></script>
+<script src="faces.js?v=v87"></script>
+<script src="cast.js?v=v87"></script>
+<script src="gild_kao.js?v=v87"></script>
+<script src="hyojo_yomikae.js?v=v87"></script>
+<script src="moods.js?v=v87"></script>
+<script src="mirie_moods.js?v=v87"></script>
+<script src="cast_moods.js?v=v87"></script>
+<script src="kokoro_moods.js?v=v87"></script>
+<script src="world.js?v=v87"></script>
+<script src="sekai.js?v=v87"></script>
+<script src="demo_hyou.js?v=v87"></script>
+<script src="demo_waza.js?v=v87"></script>
 <link rel="stylesheet" href="yatta.css">
-<script src="yatta.js?v=v86"></script>
+<script src="yatta.js?v=v87"></script>
 <link rel="preload" href="toru_e.css" as="style">
-<script src="toru_e.js?v=v86"></script>
-<script src="fude.js?v=v86" data-nova></script>
+<script src="toru_e.js?v=v87"></script>
+<script src="fude.js?v=v87" data-nova></script>
 
-<script src="gild_hon.js?v=v86"></script>
-<script src="gild_data.js?v=v86"></script>
-<script src="gild3_data.js?v=v86"></script>
-<script src="makaseru_naka.js?v=v86"></script>
-<script src="shimau.js?v=v86"></script>
-<script src="kaimodoshi.js?v=v86"></script>
-<script src="katasa.js?v=v86"></script>
-<script src="modoru.js?v=v86"></script>
-<script src="dai_e.js?v=v86"></script>
-<script src="soubi_kao.js?v=v86"></script>
-<script src="daichou.js?v=v86"></script>
-<script src="game.js?v=v86"></script>
-<script src="hitotsu.js?v=v86"></script>
-<script src="log.js?v=v86"></script>
+<script src="gild_hon.js?v=v87"></script>
+<script src="gild_data.js?v=v87"></script>
+<script src="gild3_data.js?v=v87"></script>
+<script src="makaseru_naka.js?v=v87"></script>
+<script src="shimau.js?v=v87"></script>
+<script src="kaimodoshi.js?v=v87"></script>
+<script src="katasa.js?v=v87"></script>
+<script src="modoru.js?v=v87"></script>
+<script src="dai_e.js?v=v87"></script>
+<script src="soubi_kao.js?v=v87"></script>
+<script src="daichou.js?v=v87"></script>
+<script src="game.js?v=v87"></script>
+<script src="hitotsu.js?v=v87"></script>
+<script src="log.js?v=v87"></script>
 <link rel="stylesheet" href="houkoku.css">
-<script src="houkoku.js?v=v86"></script>
-<script src="save.js?v=v86"></script>
-<script src="pare_kiroku.js?v=v86"></script>
-<script src="pick.js?v=v86"></script>
-<script src="guide_data.js?v=v86"></script>
-<script src="hajimari_data.js?v=v86"></script>
-<script src="guide.js?v=v86"></script>
-<script src="guide_ui.js?v=v86"></script>
-<script src="tsukuru_e.js?v=v86"></script>
-<script src="craft_ui.js?v=v86"></script>
-<script src="konte.js?v=v86"></script>
-<script src="taisetsu.js?v=v86"></script>
-<script src="craft_link.js?v=v86"></script>
-<script src="sukiru.js?v=v86"></script>
-<script src="reward_table.js?v=v86"></script>
-<script src="reward_core.js?v=v86"></script>
-<script src="reward_ui.js?v=v86"></script>
-<script src="jobs_art.js?v=v86"></script>
-<script src="roads_data.js?v=v86"></script>
-<script src="roads.js?v=v86"></script>
+<script src="houkoku.js?v=v87"></script>
+<script src="save.js?v=v87"></script>
+<script src="pare_kiroku.js?v=v87"></script>
+<script src="pick.js?v=v87"></script>
+<script src="guide_data.js?v=v87"></script>
+<script src="hajimari_data.js?v=v87"></script>
+<script src="guide.js?v=v87"></script>
+<script src="guide_ui.js?v=v87"></script>
+<script src="tsukuru_e.js?v=v87"></script>
+<script src="craft_ui.js?v=v87"></script>
+<script src="konte.js?v=v87"></script>
+<script src="taisetsu.js?v=v87"></script>
+<script src="craft_link.js?v=v87"></script>
+<script src="sukiru.js?v=v87"></script>
+<script src="reward_table.js?v=v87"></script>
+<script src="reward_core.js?v=v87"></script>
+<script src="reward_ui.js?v=v87"></script>
+<script src="jobs_art.js?v=v87"></script>
+<script src="roads_data.js?v=v87"></script>
+<script src="roads.js?v=v87"></script>
 <link rel="stylesheet" href="title2.css">
-<script src="title2.js?v=v86"></script>
+<script src="title2.js?v=v87"></script>
 <link rel="stylesheet" href="kurejitto.css">
-<script src="kurejitto.js?v=v86"></script><link rel="stylesheet" href="daimei59.css"><script src="daimei59.js?v=v86"></script>
+<script src="kurejitto.js?v=v87"></script><link rel="stylesheet" href="daimei59.css"><script src="daimei59.js?v=v87"></script>
 <link rel="stylesheet" href="kiroku.css">
-<script src="kiroku.js?v=v86"></script>
-<script src="main.js?v=v86"></script>
+<script src="kiroku.js?v=v87"></script>
+<script src="main.js?v=v87"></script>
 <link rel="stylesheet" href="menu2.css">
-<script src="menu2.js?v=v86"></script>
-<script src="shashin.js?v=v86"></script>
+<script src="menu2.js?v=v87"></script>
+<script src="shashin.js?v=v87"></script>
 <link rel="stylesheet" href="gamen.css">
-<script src="gamen.js?v=v86"></script>
+<script src="gamen.js?v=v87"></script>
 <link rel="stylesheet" href="hitotsu.css">
 <link rel="stylesheet" href="deki_log.css">
-<script src="deki_log.js?v=v86"></script>
+<script src="deki_log.js?v=v87"></script>
 <link rel="stylesheet" href="narabi.css">
 <link rel="stylesheet" href="gamen62.css">
-<script src="gamen62.js?v=v86"></script>
+<script src="gamen62.js?v=v87"></script>
 <link rel="stylesheet" href="tokei.css">
-<script src="tokei.js?v=v86"></script>
+<script src="tokei.js?v=v87"></script>
 <link rel="stylesheet" href="makaseru.css">
-<script src="makaseru.js?v=v86"></script>
+<script src="makaseru.js?v=v87"></script>
 <link rel="stylesheet" href="tanomi_gamen.css">
-<script src="tanomi_gamen.js?v=v86"></script>
+<script src="tanomi_gamen.js?v=v87"></script>
 <link rel="stylesheet" href="tanomi_mado.css">
-<script src="tanomi_mado.js?v=v86"></script>
+<script src="tanomi_mado.js?v=v87"></script>
 <link rel="stylesheet" href="kaiwa.css">
-<script src="kaiwa.js?v=v86"></script>
+<script src="kaiwa.js?v=v87"></script>
 <link rel="stylesheet" href="keiji.css">
-<script src="keiji.js?v=v86"></script>
+<script src="keiji.js?v=v87"></script>
 <link rel="stylesheet" href="soroe.css">
 <link rel="stylesheet" href="menu74a.css">
 <link rel="stylesheet" href="ookii74.css">
 <link rel="stylesheet" href="hanashi75.css">
 <link rel="stylesheet" href="ui76.css">
-<script src="soroe.js?v=v86"></script>
+<script src="soroe.js?v=v87"></script>
 </body>
 </html>
 
