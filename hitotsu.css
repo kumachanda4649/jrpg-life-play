@@ -1,4 +1,66 @@
 
+#buttons96 {display:none}
+html[data-an="3"] body.sz.sz.sz {
+  --w96:min(100px,(var(--wide) - var(--clock-width) - 16px)/2);
+  --r96:var(--ar);
+  --map96:var(--map-top);--y96:calc(var(--map96) + var(--m) + 34px);
+  --h96:48px;
+  &:not(.sztitle,.sztalk,.szopen,.szread,.szturn,.asobi,.hj-on,.tairiku74,.tairikumenu,.mkHiraku):not(:has(.so-root,dialog[open],.fieldList:not([hidden]),#makaseru)) > #buttons96 {display:contents}
+  & #buttons96 > button {
+    position:fixed!important;z-index:15;inset:var(--at) var(--r96) auto auto!important;
+    box-sizing:border-box;min-width:0!important;min-height:0!important;width:var(--w96)!important;height:52px!important;
+    padding:0 2px!important;margin:0!important;clip-path:none;pointer-events:auto;touch-action:manipulation;
+    font:14px/1.18 DotGothic16,system-ui,sans-serif;color:#fff6df;text-shadow:0 1px #101a34;
+    border:1px solid #ffdc92;border-radius:5px;background:linear-gradient(#32466b,#1b2949);
+    box-shadow:inset 0 -3px #101a34,0 2px #0a102688;
+    &:active {filter:brightness(1.2)}
+    &:disabled {opacity:.55}
+  }
+  & #buttons96 #szmore {right:calc(var(--r96) + var(--w96) + 8px)!important;border-color:#b1c4dd;border-radius:0}
+  & #buttons96 #pilot[aria-pressed=false]::before {content:"▶ ";color:#ffce77}
+  & #buttons96 #pilot[aria-pressed=true] {background:linear-gradient(#6b5a32,#49381b)}
+  & #buttons96 .buki {
+    inset:var(--y96) var(--ar) auto auto!important;width:var(--m)!important;height:var(--h96)!important;
+    border:2px solid #ffdc92;border-radius:4px;background:linear-gradient(#354e70,#152443);
+  }
+  & #ui #lead {pointer-events:none!important}
+  & #ui #lead > * {pointer-events:auto}
+  & #side #atlas #where {white-space:nowrap;overflow:hidden}
+  & #side #atlas #place {display:block;transform-origin:center}
+  & #ui#ui#ui#ui#ui #yusen:not([hidden]) {
+    inset:var(--map-top) auto auto var(--al)!important;width:var(--message-width)!important;
+  }
+  &.yu:has(#yusen:not([hidden])) {--rail-y:calc(var(--map-top) + 60px)!important}
+}
+@media (orientation:portrait) and (max-width:539px) {
+  html[data-an="3"] body.sz.sz.sz {
+    --r96:calc(var(--ar) + var(--m) + 6px);
+    --w96:min(80px,(var(--wide) - var(--clock-width) - var(--m) - 16px)/2);
+    & #buttons96 #szmore {right:calc(var(--r96) + var(--w96) + 4px)!important}
+    & #buttons96 :is(#szmore,#pilot) {padding:0!important;font-size:clamp(10px,calc(var(--w96)/4),14px);letter-spacing:-.7px;white-space:nowrap}
+    & #buttons96 #pilot::before {display:none}
+  }
+}
+@media (orientation:portrait) and (max-width:389px) {
+  html[data-an="3"] body.sz.sz.sz {
+    --w96:44px;
+    --clock-width:calc(var(--wide) - var(--m) - 104px);
+    & #side #atlas .gameClock {width:180px!important;transform:scaleX(tan(atan2(var(--clock-width),180px)));transform-origin:left center}
+  }
+}
+@media (orientation:portrait) and (min-width:540px) {
+  html[data-an="3"] body.sz.sz.sz {--r96:calc(var(--ar) + var(--m) + 8px)}
+}
+@media (orientation:landscape) {
+  html[data-an="3"] body.sz.sz.sz.sz {
+    --w96:80px;--r96:calc(var(--ar) + var(--m) + 8px);
+    --map-y:clamp(var(--at),calc(100dvh - 322px - env(safe-area-inset-bottom,0px)),calc(var(--at) + 60px))!important;
+    --map96:var(--map-y);--y96:calc(var(--map96) + var(--m) + 32px);--h96:42px;
+    --party-w:calc(100vw - var(--al) - var(--clock-width) - var(--r96) - 2 * var(--w96) - 24px)!important;
+    & :is(#side#side #team#team,#stage#stage .fieldHud .stats) {right:calc(var(--r96) + 2 * var(--w96) + 16px)!important}
+  }
+}
+
 html[data-an="3"] body.sz.sz {
   --edge:10px; --m:84px; --clock-width:180px; --clock-height:52px;
   --face:40px; --row:19px; --hud-size:13px;
@@ -152,8 +214,8 @@ html[data-an="3"] body.sz.sz {
     & .r {right:5%;top:calc(50% - 7px)}
   }
   &:not(.szfield) #anHands .jump, &.szfield #anHands :is(.spell,.guard,.cut),
-  &[data-buki=dasu] :is(#ui #hane,#anHands .jump),
-  &:not([data-buki=dasu]) :is(#anHands button:not(.buki,.jump),#fight .fieldPanel .fieldKeys>button.oya) {display:none!important}
+  &:has(.fieldKeys .oya.big[data-o=jump]) #anHands .jump,
+  & #anHands button:not(.buki,.jump) {display:none!important}
   &[data-osoware][data-buki=shimau] #anHands .buki {animation:anLight 2.2s ease-in-out infinite alternate}
   & #stage .fieldHud .foeBox {display:none!important}
   & .anLife {position:fixed;height:7px;background:#351929;border:1px solid #24132a;pointer-events:none}
@@ -200,7 +262,7 @@ html[data-an="3"] body.sz.sz {
       width:min(46vw,180px)!important;max-width:min(46vw,180px)!important;font-size:14px!important
     }
     & #stage:has(#ui #hane) #ui #sono:has(#act2:not([hidden])) {bottom:calc(var(--weapon) + 56px)!important}
-    &:has(#act:not([hidden])):not([data-buki=dasu]) #ui #hane {display:block!important}
+    &:has(#act:not([hidden])) #ui #hane {display:block!important}
   }
   &:not(.sztalk,.sztitle,.szread,.szopen,.hj-on) :is(#stage,#ui,body) [data-an-note],
   &:not(.sztalk,.sztitle,.szread,.szopen,.hj-on)>[data-an-note],

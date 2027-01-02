@@ -301,7 +301,7 @@ html body.sz #ui #lead #pilot[aria-pressed=true] {
   color: #fff9dc;
   text-shadow: 0 1px #10332f;
 }
-html body.sz #stage #ui #lead:has(#pilot) #why {
+html body.sz #stage #ui #lead #why {
   position: fixed;
   left: var(--notice-left);
   right: auto;
@@ -312,7 +312,7 @@ html body.sz #stage #ui #lead:has(#pilot) #why {
   background: var(--hud-ink);
 }
 
-html body.sz:not(.sztalk) #stage:has(#lead #pilot):has(#why) #ui #say,
+html body.sz:not(.sztalk) #stage:has(#lead #why) #ui #say,
 html body.sz #stage>#rwtoast,
 html body.sz #stage>#rwrecap,
 html body.sz:not(.szfield,.szread,.sztalk) #stage>#gd-strip:not(.over),
